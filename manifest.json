@@ -1,19 +1,21 @@
 {
-  "background_color": "#0b0d12",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/",
   "name": "monoacademy",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "monoacademy",
-  "start_url": "/",
-  "theme_color": "#f5a623",
   "description": "Learn anything, anywhere. Person to Person.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "ltr",
+  "background_color": "#0b0d12",
+  "theme_color": "#f5a623",
   "icons": [
     {
-      "src": "/icon-512.png",
+      "src": "https://raw.githubusercontent.com/shyamleen/Mono-academy/Mono/main/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
