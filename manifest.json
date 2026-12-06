@@ -12,7 +12,7 @@
   "theme_color": "#f5a623",
   "icons": [
     {
-      "src": "/icon-512.png",
+      "src": "https://raw.githubusercontent.com/Mono-academy/Mono/5d86963e92449931124d08c642a87b5137d3192c/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
