@@ -11,7 +11,7 @@
   "description": "Learn anything, anywhere. Person to Person.",
   "icons": [
     {
-      "src": "/important.png",
+      "src": "important.png",
       "sizes": "1024x1024",
       "type": "image/png"
     }
