@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mono Academy — Payday: A Story Adventure</title>
+  <title>Mono Academy — A Week in Leo's Wallet</title>
   <style>
     :root {
       --blue: #0077b6;
@@ -34,7 +34,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -42,7 +42,6 @@
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
     }
 
-    /* Top HUD Bar */
     .hud {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -78,26 +77,26 @@
     .hud-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .stat-pill {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.88rem;
+      padding: 6px 13px;
+      font-size: 0.85rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .stat-pill.cash { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-pill.savings { color: #0284c7; background: #f0f9ff; border-color: #bae6fd; }
     .stat-pill.stress { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
     .stat-pill.xp { color: #d97706; background: #fffbeb; border-color: #fde68a; }
 
-    /* Viewport Area */
     .stage-wrap {
       position: relative;
       width: 100%;
@@ -112,7 +111,6 @@
       height: 100%;
     }
 
-    /* Start Screen & End Screen Overlays */
     .overlay-screen {
       position: absolute;
       inset: 0;
@@ -130,11 +128,13 @@
     .card-box {
       background: #ffffff;
       border-radius: 20px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
-      padding: 28px;
+      padding: 26px;
       text-align: center;
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      max-height: 92%;
+      overflow-y: auto;
     }
 
     .badge {
@@ -151,14 +151,14 @@
     }
 
     .card-box h1 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       margin-bottom: 10px;
       color: var(--text);
     }
 
     .card-box p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.5;
       margin-bottom: 18px;
     }
@@ -214,7 +214,6 @@
       transform: translateY(-1px);
     }
 
-    /* RPG Bottom Dialogue Box */
     .dialogue-box {
       position: absolute;
       left: 20px;
@@ -252,7 +251,7 @@
       place-items: center;
       font-weight: 800;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .speaker-name {
@@ -267,7 +266,7 @@
     }
 
     .dialogue-text {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.5;
       color: #1e293b;
       margin-bottom: 14px;
@@ -285,7 +284,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 11px;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -303,13 +302,12 @@
     }
 
     .choice-tag {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
     }
 
-    /* Footer Controls Bar */
     .controls-footer {
       background: #f8fafc;
       border-top: 1px solid var(--border);
@@ -322,7 +320,7 @@
     }
 
     .objective-text {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -374,74 +372,70 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 18px;
-      font-size: 0.88rem;
-      line-height: 1.55;
+      font-size: 0.86rem;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
 
   <div class="app-container">
-    <!-- Top HUD -->
     <div class="hud">
       <div class="brand">
         <div class="brand-icon">M</div>
         <div>Mono <span>Academy</span></div>
       </div>
       <div class="hud-stats">
-        <div class="stat-pill">📍 <span id="hudLocation">Room 1: Your Apartment</span></div>
-        <div class="stat-pill cash">💵 $<span id="hudCash">650</span></div>
-        <div class="stat-pill stress">😰 Stress: <span id="hudStress">20</span>%</div>
+        <div class="stat-pill">📍 <span id="hudLocation">1/6: Apartment</span></div>
+        <div class="stat-pill cash">💵 Wallet: $<span id="hudCash">500</span></div>
+        <div class="stat-pill savings">🏦 Saved: $<span id="hudSavings">100</span></div>
+        <div class="stat-pill stress">😰 Stress: <span id="hudStress">15</span>%</div>
         <div class="stat-pill xp">⚡ <span id="hudXp">0</span> XP</div>
       </div>
     </div>
 
-    <!-- Main Game Viewport -->
     <div class="stage-wrap">
-      <canvas id="gameCanvas" width="920" height="518"></canvas>
+      <canvas id="gameCanvas" width="940" height="528"></canvas>
 
-      <!-- Start Screen with Clear Directions -->
       <div class="overlay-screen" id="startScreen">
         <div class="card-box">
-          <div class="badge">Interactive Story · Episode 1</div>
-          <h1>First Paycheck Friday</h1>
-          <p>You just got paid <strong>$650</strong> for the week. Walk through your apartment, down the street, and into the campus cafe—make smart money choices before the day ends.</p>
+          <div class="badge">Full Interactive Story · 6 Locations</div>
+          <h1>A Week in Leo's Wallet</h1>
+          <p>You start the week with <strong>$500</strong> in your checking wallet and <strong>$100</strong> in savings. Walk through your apartment, take the train to school, hit lunch, run errands, and work a shift—every place tests your money habits.</p>
           <div class="how-to-grid">
             <div class="how-step">
               <strong>1. Walk Around</strong>
-              <span>Use <b>Arrow Keys</b> or <b>W A S D</b> (or the buttons below) to move Leo.</span>
+              <span>Use <b>Arrow Keys</b> or <b>W A S D</b> (or the buttons below) to walk.</span>
             </div>
             <div class="how-step">
-              <strong>2. Talk & Inspect</strong>
-              <span>Walk near people or glowing items and press <b>Space</b> to interact.</span>
+              <strong>2. Inspect & Decide</strong>
+              <span>Walk near glowing objects or people and press <b>Space</b> to choose.</span>
             </div>
             <div class="how-step">
-              <strong>3. Go Next Place</strong>
-              <span>Once you finish a room, walk through the green <b>EXIT</b> door to advance.</span>
+              <strong>3. Travel Next</strong>
+              <span>Once you finish a place, walk through the green <b>NEXT</b> door.</span>
             </div>
           </div>
-          <button class="btn-primary" id="startBtn">Start Episode 1 →</button>
+          <button class="btn-primary" id="startBtn">Start Story Adventure →</button>
         </div>
       </div>
 
-      <!-- End Summary Screen -->
       <div class="overlay-screen hidden" id="endScreen">
         <div class="card-box">
-          <div class="badge">Episode Complete!</div>
-          <h1 id="endTitle">You Survived Payday!</h1>
-          <p id="endSubtitle">Here is how your everyday choices affected your wallet and stress level:</p>
+          <div class="badge">All 6 Locations Complete!</div>
+          <h1 id="endTitle">Week Complete!</h1>
+          <p id="endSubtitle">Here is your financial report card from all 6 stops:</p>
           <div class="summary-list" id="summaryList"></div>
-          <button class="btn-primary" id="replayBtn">Play Again to Try Different Choices</button>
+          <button class="btn-primary" id="replayBtn">Play Again & Try Different Choices</button>
         </div>
       </div>
 
-      <!-- RPG Dialogue Box -->
       <div class="dialogue-box" id="dialogueBox">
         <div class="speaker-header">
           <div class="avatar-dot" id="speakerAvatar">!</div>
           <div>
-            <div class="speaker-name" id="speakerName">Character</div>
-            <div class="speaker-role" id="speakerRole">Role</div>
+            <div class="speaker-name" id="speakerName">Location</div>
+            <div class="speaker-role" id="speakerRole">Details</div>
           </div>
         </div>
         <div class="dialogue-text" id="dialogueText">Dialogue goes here.</div>
@@ -449,9 +443,8 @@
       </div>
     </div>
 
-    <!-- Bottom Objective & Controls -->
     <div class="controls-footer">
-      <div class="objective-text">Goal: <span id="objectiveText">Walk to the desk to check your electric bill.</span></div>
+      <div class="objective-text">Goal: <span id="objectiveText">Walk to your desk to check your phone & utility bill.</span></div>
       <div class="control-buttons">
         <button class="move-btn" data-key="arrowleft">←</button>
         <button class="move-btn" data-key="arrowup">↑</button>
@@ -466,114 +459,887 @@
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
-    // Game State
     const state = {
       started: false,
       dialogueOpen: false,
       sceneIndex: 0,
-      cash: 650,
-      stress: 20,
+      cash: 500,
+      savings: 100,
+      stress: 15,
       xp: 0,
       history: [],
       tick: 0
     };
 
-    // Main Character (Leo)
     const leo = {
-      x: 130,
-      y: 280,
-      speed: 3.8,
+      x: 120,
+      y: 295,
+      speed: 3.9,
       walkPhase: 0,
       facing: 1
     };
 
-    // 3 Distinct Story Locations
     const scenes = [
+      // SCENE 1: APARTMENT
       {
-        name: "Room 1: Your Apartment",
+        name: "1/6: Morning Apartment",
         floorColor: "#f8fafc",
         wallColor: "#e2e8f0",
-        accentColor: "#0077b6",
-        objective: "Walk to your Desk to check the mail before leaving.",
-        nextObjective: "Walk to the green EXIT door on the right to head outside.",
-        exitDoor: { x: 860, y: 260, unlocked: false },
+        objective: "Walk to the Desk to check your phone bill & subscriptions.",
+        nextObjective: "Walk to the green NEXT door to head to the Subway Station.",
+        exitDoor: { x: 875, y: 280, unlocked: false },
         decor: [
-          { type: "bed", x: 60, y: 120, w: 130, h: 85, label: "Bed" },
-          { type: "rug", x: 340, y: 230, w: 220, h: 120, label: "" },
-          { type: "plant", x: 760, y: 125, w: 42, h: 42, label: "" }
+          { type: "bed", x: 55, y: 112, w: 145, h: 90 },
+          { type: "rug", x: 350, y: 245, w: 230, h: 120 },
+          { type: "kitchen", x: 655, y: 82, w: 175, h: 105 }
         ],
         interactables: [
           {
-            id: "bill_desk",
-            x: 450,
+            id: "desk_bill",
+            x: 455,
             y: 165,
             type: "object",
             color: "#f59e0b",
-            icon: "✉️",
-            name: "Apartment Desk & Utility Bill",
-            role: "Due Today · $110 Electric Bill",
+            icon: "📱",
+            name: "Study Desk & Auto-Pay Alert",
+            role: "Morning Routine · Phone & Subscriptions",
             done: false,
-            text: "You spot an envelope on your desk: your $110 electric bill is due tonight. Paying late adds a $35 penalty fee.",
+            text: "Your phone buzzes: your $65 phone bill is due today, and you also see a promo for a $25/month streaming bundle you barely use.",
             choices: [
               {
-                label: "Pay the $110 bill right now",
-                tag: "-$110 Cash · -5% Stress · +50 XP",
-                cash: -110,
+                label: "Pay the $65 phone bill & cancel the unused $25 streaming bundle",
+                tag: "-$65 Cash · Saves $25/mo · +50 XP",
+                cash: -65,
+                savings: 0,
                 stress: -5,
                 xp: 50,
-                note: "Paid electric bill on time ($110) and avoided a $35 late fee.",
-                reply: "Nice! Bill paid in full. Your credit stays spotless and you saved $35 in late fees."
+                note: "Apartment: Paid $65 bill on time and canceled a $25/mo unused subscription.",
+                reply: "Smart start! Canceling 'zombie' subscriptions frees up $300 a year."
               },
               {
-                label: "Ignore it until next month so you have more spending cash today",
-                tag: "+$35 Late Fee Later · +15% Stress · +10 XP",
-                cash: -145,
-                stress: 15,
-                xp: 10,
-                note: "Delayed electric bill and got hit with a $35 late fee ($145 total).",
-                reply: "Oof—putting it off triggers an automatic $35 late penalty on your account."
+                label: "Pay the $65 bill and keep the $25 streaming bundle just in case",
+                tag: "-$90 Cash · +5% Stress · +15 XP",
+                cash: -90,
+                savings: 0,
+                stress: 5,
+                xp: 15,
+                note: "Apartment: Paid $65 bill plus $25 for an unused streaming subscription.",
+                reply: "Paid! Though small recurring subscriptions quietly drain checking accounts."
               }
             ]
           }
         ]
       },
+
+      // SCENE 2: SUBWAY STATION
       {
-        name: "Scene 2: Downtown Street",
+        name: "2/6: Metro Station",
         floorColor: "#e2e8f0",
-        wallColor: "#bae6fd",
-        accentColor: "#0284c7",
-        objective: "Walk over and talk to your friend Maya on the sidewalk.",
-        nextObjective: "Continue right to the Campus Cafe entrance.",
-        exitDoor: { x: 860, y: 290, unlocked: false },
+        wallColor: "#cbd5e1",
+        objective: "Walk up to the Metro Ticket Kiosk to get to school.",
+        nextObjective: "Board the train through the green NEXT door to reach High School.",
+        exitDoor: { x: 875, y: 280, unlocked: false },
         decor: [
-          { type: "shop", x: 140, y: 80, w: 210, h: 95, label: "👟 SNEAKER DROP SHOP" },
-          { type: "bank", x: 520, y: 80, w: 220, h: 95, label: "🏦 MONO CREDIT UNION" }
+          { type: "trainSign", x: 85, y: 84, w: 230, h: 92, lineText: "SCHOOL LINE" },
+          { type: "clockBoard", x: 615, y: 84, w: 195, h: 92, timeText: "3 MIN" }
         ],
         interactables: [
           {
-            id: "maya_npc",
-            x: 430,
-            y: 280,
+            id: "ticket_kiosk",
+            x: 460,
+            y: 175,
+            type: "object",
+            color: "#0284c7",
+            icon: "🎫",
+            name: "Metro Fare Kiosk",
+            role: "Commute to School",
+            done: false,
+            text: "You ride the train to school 5 days a week. Single rides cost $3.50 each way ($35/week), while a Student Weekly Pass is $18.",
+            choices: [
+              {
+                label: "Buy the $18 Student Weekly Pass (saves $17 this week)",
+                tag: "-$18 Cash · +50 XP",
+                cash: -18,
+                savings: 0,
+                stress: -5,
+                xp: 50,
+                note: "Metro Station: Chose the $18 Student Weekly Pass instead of $35 in single tickets.",
+                reply: "Card loaded! Comparing unit costs just saved you $17 on the exact same rides."
+              },
+              {
+                label: "Just buy single-ride tickets as you go ($35 total for the week)",
+                tag: "-$35 Cash · +5% Stress · +10 XP",
+                cash: -35,
+                savings: 0,
+                stress: 5,
+                xp: 10,
+                note: "Metro Station: Paid $35 in single-ride fares instead of the $18 student pass.",
+                reply: "Convenience costs extra—paying per ride almost doubled your transit cost."
+              }
+            ]
+          }
+        ]
+      },
+
+      // SCENE 3: HIGH SCHOOL HALLWAY
+      {
+        name: "3/6: High School Hallway",
+        floorColor: "#f1f5f9",
+        wallColor: "#bae6fd",
+        objective: "Check the School Bulletin Board in the hallway.",
+        nextObjective: "Head into the School Cafeteria through the green NEXT door.",
+        exitDoor: { x: 875, y: 280, unlocked: false },
+        decor: [
+          { type: "lockers", x: 95, y: 86, w: 235, h: 94 },
+          { type: "classroomDoor", x: 615, y: 82, w: 195, h: 98, roomNum: "204" }
+        ],
+        interactables: [
+          {
+            id: "school_board",
+            x: 470,
+            y: 175,
+            type: "object",
+            color: "#0077b6",
+            icon: "📌",
+            name: "School Opportunity Board",
+            role: "Main Hallway · Before 3rd Period",
+            done: false,
+            text: "Two flyers catch your eye: (1) A free Peer Financial Literacy Club offering a $100 scholarship raffle, or (2) A fundraiser selling $45 custom hoodies.",
+            choices: [
+              {
+                label: "Sign up for the free Club & check out textbook rentals instead of buying new",
+                tag: "$0 Spent · -5% Stress · +55 XP",
+                cash: 0,
+                savings: 0,
+                stress: -5,
+                xp: 55,
+                note: "High School: Joined the free Financial Literacy Club and avoided a $45 impulse hoodie.",
+                reply: "Signed up! Free school clubs boost your resume without costing a dime."
+              },
+              {
+                label: "Pre-order the $45 limited class hoodie on the spot",
+                tag: "-$45 Cash · +10 XP",
+                cash: -45,
+                savings: 0,
+                stress: 0,
+                xp: 10,
+                note: "High School: Spent $45 on an impulse class hoodie in the hallway.",
+                reply: "Order placed! Fun merch, though your weekly spending budget just shrank by $45."
+              }
+            ]
+          }
+        ]
+      },
+
+      // SCENE 4: SCHOOL CAFETERIA
+      {
+        name: "4/6: School Cafeteria",
+        floorColor: "#fffbeb",
+        wallColor: "#fde68a",
+        objective: "Walk over to Maya by the lunch table.",
+        nextObjective: "Leave school via the green NEXT door to run after-school errands.",
+        exitDoor: { x: 875, y: 280, unlocked: false },
+        decor: [
+          { type: "cafeteriaBar", x: 115, y: 86, w: 250, h: 92 },
+          { type: "lunchTable", x: 575, y: 335, w: 150, h: 72 }
+        ],
+        interactables: [
+          {
+            id: "maya_lunch",
+            x: 450,
+            y: 265,
             type: "person",
             shirt: "#ec4899",
             hair: "#1e293b",
             icon: "M",
             name: "Maya",
-            role: "Classmate · Outside Sneaker Shop",
+            role: "Classmate · Lunch Period",
             done: false,
-            text: "Hey Leo! Those limited-edition sneakers just dropped for $220—or you can split it into 4 'easy' Buy-Now-Pay-Later payments. What are you doing?",
+            text: "Hey Leo! Everyone is ordering food delivery to the school gate ($22 with delivery fees & tip), or we can eat our packed lunches and grab a $2 fruit cup.",
             choices: [
               {
-                label: "Skip the sneakers and transfer $150 into High-Yield Savings next door",
-                tag: "-$150 to Savings · +60 XP",
-                cash: -150,
-                stress: -10,
-                xp: 60,
-                note: "Skipped impulse sneakers and saved $150 in High-Yield Savings.",
-                reply: "Maya: 'Honestly respect. Watching savings grow beats stressing over shoe payments.'"
+                label: "Eat your packed lunch + $2 fruit cup (save the $20 difference!)",
+                tag: "-$2 Cash · +$20 to Savings · +55 XP",
+                cash: -2,
+                savings: 20,
+                stress: -5,
+                xp: 55,
+                note: "Cafeteria: Ate packed lunch ($2) and moved the $20 saved straight into savings.",
+                reply: "Maya: 'Smart move! Delivery fees cost more than the actual food.'"
               },
               {
-                label: "Buy the $220 sneakers using Buy-Now-Pay-Later",
-                tag: "-$220 Debt · +18% Stress · +15 XP",
-                cash: -220,
-                stress:
+                label: "Order the $22 food delivery combo to the front gate",
+                tag: "-$22 Cash · +5% Stress · +15 XP",
+                cash: -22,
+                savings: 0,
+                stress: 5,
+                xp: 15,
+                note: "Cafeteria: Paid $22 for lunch delivery including service fees and tip.",
+                reply: "Maya: 'The fries are good, though $22 for one school lunch stings!'"
+              }
+            ]
+          }
+        ]
+      },
+
+      // SCENE 5: BANK & ATM PLAZA
+      {
+        name: "5/6: Downtown Bank Plaza",
+        floorColor: "#e2e8f0",
+        wallColor: "#93c5fd",
+        objective: "Walk to the Smart ATM Kiosk to manage your savings split.",
+        nextObjective: "Walk to the green NEXT door to head to your weekend job.",
+        exitDoor: { x: 875, y: 280, unlocked: false },
+        decor: [
+          { type: "bankFacade", x: 100, y: 82, w: 235, h: 96 },
+          { type: "growthChart", x: 615, y: 82, w: 205, h: 96 }
+        ],
+        interactables: [
+          {
+            id: "bank_atm",
+            x: 470,
+            y: 175,
+            type: "object",
+            color: "#10b981",
+            icon: "🏧",
+            name: "Credit Union Smart ATM",
+            role: "After-School Errand · Pay Yourself First",
+            done: false,
+            text: "You're at your credit union! Moving money into a High-Yield Savings Account earns 4.5% interest and keeps it safe from impulse spending.",
+            choices: [
+              {
+                label: "Transfer $120 from your wallet into High-Yield Savings",
+                tag: "-$120 Wallet · +$120 Savings · +60 XP",
+                cash: -120,
+                savings: 120,
+                stress: -10,
+                xp: 60,
+                note: "Bank Plaza: Transferred $120 into High-Yield Savings (4.5% APY).",
+                reply: "Transfer complete! Your emergency fund just grew."
+              },
+              {
+                label: "Keep all your cash in your spending wallet for the weekend",
+                tag: "$0 Saved · +5% Stress · +10 XP",
+                cash: 0,
+                savings: 0,
+                stress: 5,
+                xp: 10,
+                note: "Bank Plaza: Left 100% of cash in checking instead of paying yourself first.",
+                reply: "Skipped! When money stays in checking, it is much easier to spend accidentally."
+              }
+            ]
+          }
+        ]
+      },
+
+      // SCENE 6: CAMPUS BOOKSTORE SHIFT
+      {
+        name: "6/6: Campus Bookstore Shift",
+        floorColor: "#fef3c7",
+        wallColor: "#fed7aa",
+        objective: "Walk to Store Manager Sam to set your paycheck split.",
+        nextObjective: "Walk to the green FINISH door to see your weekly results!",
+        exitDoor: { x: 875, y: 280, unlocked: false },
+        decor: [
+          { type: "bookshelf", x: 105, y: 84, w: 235, h: 96 },
+          { type: "payrollDesk", x: 615, y: 84, w: 205, h: 96 }
+        ],
+        interactables: [
+          {
+            id: "sam_work",
+            x: 460,
+            y: 255,
+            type: "person",
+            shirt: "#0077b6",
+            hair: "#78350f",
+            icon: "S",
+            name: "Sam (Store Manager)",
+            role: "Part-Time Job · Saturday Shift",
+            done: false,
+            text: "Great job covering today's shift, Leo! You earned $110 after taxes. Want me to direct-deposit half straight into your savings or put it all in checking?",
+            choices: [
+              {
+                label: "Split paycheck: $55 to Savings + $55 to Wallet (50/50 Rule)",
+                tag: "+$55 Wallet · +$55 Savings · +65 XP",
+                cash: 55,
+                savings: 55,
+                stress: -10,
+                xp: 65,
+                note: "Bookstore Job: Earned $110 and split it 50/50 between Savings and Wallet.",
+                reply: "Sam: 'Direct deposit split is set! Building wealth automatically is the best habit.'"
+              },
+              {
+                label: "Put all $110 into your spending wallet",
+                tag: "+$110 Wallet · +20 XP",
+                cash: 110,
+                savings: 0,
+                stress: -5,
+                xp: 20,
+                note: "Bookstore Job: Earned $110 and deposited all of it into spending wallet.",
+                reply: "Sam: 'All $110 sent to your checking account—enjoy the rest of your weekend!'"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const keys = {};
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if ((k === " " || k === "enter") && state.started && !state.dialogueOpen) {
+        const target = getNearbyInteractable();
+        if (target) {
+          e.preventDefault();
+          openDialogue(target);
+        }
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    document.querySelectorAll(".move-btn").forEach((btn) => {
+      const k = btn.dataset.key;
+      btn.addEventListener("mousedown", () => (keys[k] = true));
+      btn.addEventListener("mouseup", () => (keys[k] = false));
+      btn.addEventListener("mouseleave", () => (keys[k] = false));
+      btn.addEventListener("touchstart", (e) => { e.preventDefault(); keys[k] = true; });
+      btn.addEventListener("touchend", () => (keys[k] = false));
+    });
+
+    const interactBtn = document.getElementById("interactBtn");
+    interactBtn.addEventListener("click", () => {
+      const target = getNearbyInteractable();
+      if (target && !state.dialogueOpen) openDialogue(target);
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      state.started = true;
+      document.getElementById("startScreen").classList.add("hidden");
+      loadScene(0);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      state.cash = 500;
+      state.savings = 100;
+      state.stress = 15;
+      state.xp = 0;
+      state.history = [];
+      scenes.forEach((s) => {
+        s.exitDoor.unlocked = false;
+        s.interactables.forEach((i) => (i.done = false));
+      });
+      document.getElementById("endScreen").classList.add("hidden");
+      state.started = true;
+      loadScene(0);
+    });
+
+    function loadScene(index) {
+      state.sceneIndex = index;
+      leo.x = 120;
+      leo.y = 295;
+      const scene = scenes[index];
+      document.getElementById("hudLocation").textContent = scene.name;
+      document.getElementById("objectiveText").textContent = scene.objective;
+      updateHUD();
+    }
+
+    function updateHUD() {
+      document.getElementById("hudCash").textContent = state.cash;
+      document.getElementById("hudSavings").textContent = state.savings;
+      document.getElementById("hudStress").textContent = Math.max(0, Math.min(100, state.stress));
+      document.getElementById("hudXp").textContent = state.xp;
+    }
+
+    function getNearbyInteractable() {
+      const scene = scenes[state.sceneIndex];
+      for (const item of scene.interactables) {
+        const dist = Math.hypot(leo.x - item.x, leo.y - item.y);
+        if (dist < 82) return item;
+      }
+      return null;
+    }
+
+    function openDialogue(item) {
+      state.dialogueOpen = true;
+      const box = document.getElementById("dialogueBox");
+      const choicesEl = document.getElementById("choicesList");
+
+      document.getElementById("speakerAvatar").textContent = item.icon;
+      document.getElementById("speakerAvatar").style.background = item.shirt || item.color;
+      document.getElementById("speakerName").textContent = item.name;
+      document.getElementById("speakerRole").textContent = item.role;
+      document.getElementById("dialogueText").textContent = item.done
+        ? "You already completed this stop! Walk over to the green NEXT door on the right."
+        : item.text;
+
+      choicesEl.innerHTML = "";
+
+      if (item.done) {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = "Continue walking →";
+        btn.onclick = () => {
+          box.classList.remove("open");
+          state.dialogueOpen = false;
+        };
+        choicesEl.appendChild(btn);
+      } else {
+        item.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.innerHTML = `<span>${choice.label}</span><span class="choice-tag">${choice.tag}</span>`;
+          btn.onclick = () => {
+            item.done = true;
+            state.cash += choice.cash;
+            state.savings += choice.savings || 0;
+            state.stress = Math.max(0, Math.min(100, state.stress + choice.stress));
+            state.xp += choice.xp;
+            state.history.push(choice.note);
+            updateHUD();
+
+            const scene = scenes[state.sceneIndex];
+            scene.exitDoor.unlocked = true;
+            document.getElementById("objectiveText").textContent = scene.nextObjective;
+
+            const finalReply = item.id === "bank_atm" && choice.savings > 0
+              ? `Transfer complete! Your High-Yield Savings balance is now $${state.savings}.`
+              : choice.reply;
+
+            document.getElementById("dialogueText").textContent = finalReply;
+            choicesEl.innerHTML = "";
+            const nextBtn = document.createElement("button");
+            nextBtn.className = "choice-btn";
+            nextBtn.innerHTML = `<span>Walk to the green NEXT door →</span><span class="choice-tag">+${choice.xp} XP</span>`;
+            nextBtn.onclick = () => {
+              box.classList.remove("open");
+              state.dialogueOpen = false;
+            };
+            choicesEl.appendChild(nextBtn);
+          };
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      box.classList.add("open");
+    }
+
+    function finishEpisode() {
+      const endScreen = document.getElementById("endScreen");
+      const summaryList = document.getElementById("summaryList");
+      const netWorth = state.cash + state.savings;
+
+      document.getElementById("endTitle").textContent =
+        state.savings >= 250 ? "Financial Pro in the Making! 🏆" : "Week Complete — Solid Lessons! 💡";
+      document.getElementById("endSubtitle").textContent =
+        `Total Money: $${netWorth} ($${state.cash} Wallet + $${state.savings} Saved) · Stress: ${state.stress}% · Earned ${state.xp} XP`;
+
+      summaryList.innerHTML = state.history
+        .map((line) => `<div>• ${line}</div>`)
+        .join("");
+
+      endScreen.classList.remove("hidden");
+    }
+
+    function update() {
+      state.tick += 1;
+      if (!state.started || state.dialogueOpen) return;
+
+      let moving = false;
+      if (keys["arrowleft"] || keys["a"]) {
+        leo.x -= leo.speed;
+        leo.facing = -1;
+        moving = true;
+      }
+      if (keys["arrowright"] || keys["d"]) {
+        leo.x += leo.speed;
+        leo.facing = 1;
+        moving = true;
+      }
+      if (keys["arrowup"] || keys["w"]) {
+        leo.y -= leo.speed;
+        moving = true;
+      }
+      if (keys["arrowdown"] || keys["s"]) {
+        leo.y += leo.speed;
+        moving = true;
+      }
+
+      leo.x = Math.max(45, Math.min(canvas.width - 45, leo.x));
+      leo.y = Math.max(198, Math.min(canvas.height - 45, leo.y));
+
+      leo.walkPhase = moving ? leo.walkPhase + 0.25 : 0;
+
+      const nearby = getNearbyInteractable();
+      if (nearby) {
+        interactBtn.disabled = false;
+        interactBtn.textContent = `Inspect / Talk: ${nearby.name} (Space)`;
+      } else {
+        interactBtn.disabled = true;
+        interactBtn.textContent = "Interact (Space)";
+      }
+
+      const scene = scenes[state.sceneIndex];
+      const doorDist = Math.hypot(leo.x - scene.exitDoor.x, leo.y - scene.exitDoor.y);
+      if (scene.exitDoor.unlocked && doorDist < 50) {
+        if (state.sceneIndex < scenes.length - 1) {
+          loadScene(state.sceneIndex + 1);
+        } else {
+          state.started = false;
+          finishEpisode();
+        }
+      }
+    }
+
+    function roundRect(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.stroke(); }
+    }
+
+    // Custom Illustrated Scenery (replaces text-only boxes with visual art)
+    function drawIllustration(d) {
+      if (d.type === "rug") {
+        roundRect(d.x, d.y, d.w, d.h, 20, "#e0f2fe", "#7dd3fc");
+        ctx.strokeStyle = "#bae6fd";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(d.x + 12, d.y + 12, d.w - 24, d.h - 24);
+        return;
+      }
+
+      if (d.type === "bed") {
+        // Bed frame & blanket
+        roundRect(d.x, d.y, d.w, d.h, 12, "#ffffff", "#94a3b8");
+        roundRect(d.x + 6, d.y + 26, d.w - 12, d.h - 32, 8, "#38bdf8");
+        // Two pillows
+        roundRect(d.x + 14, d.y + 8, 52, 20, 6, "#f8fafc", "#cbd5e1");
+        roundRect(d.x + 76, d.y + 8, 52, 20, 6, "#f8fafc", "#cbd5e1");
+        return;
+      }
+
+      if (d.type === "kitchen") {
+        // Countertop & cabinets
+        roundRect(d.x, d.y + 28, d.w, d.h - 28, 10, "#ffffff", "#94a3b8");
+        // Stove burners on left side of counter
+        roundRect(d.x + 12, d.y + 36, 68, 52, 8, "#334155");
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2.5;
+        [[30, 50], [62, 50], [30, 74], [62, 74]].forEach(([bx, by]) => {
+          ctx.beginPath();
+          ctx.arc(d.x + bx - 12 + 12, by, 8, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        // Sink basin on right side
+        roundRect(d.x + 96, d.y + 42, 64, 42, 7, "#e0f2fe", "#64748b");
+        ctx.beginPath();
+        ctx.arc(d.x + 128, d.y + 63, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#64748b";
+        ctx.fill();
+        // Overhead range hood / shelf
+        roundRect(d.x + 18, d.y, 138, 22, 6, "#cbd5e1", "#94a3b8");
+        return;
+      }
+
+      if (d.type === "trainSign") {
+        roundRect(d.x, d.y, d.w, d.h, 12, "#0f172a", "#0284c7");
+        roundRect(d.x + 10, d.y + 10, 34, 34, 8, "#0284c7");
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 18px Segoe UI, sans-serif";
+        ctx.fillText("M", d.x + 19, d.y + 33);
+        ctx.font = "800 14px Segoe UI, sans-serif";
+        ctx.fillText(d.lineText, d.x + 54, d.y + 32);
+        // Train stripe
+        roundRect(d.x + 10, d.y + 56, d.w - 20, 22, 6, "#38bdf8");
+        return;
+      }
+
+      if (d.type === "clockBoard") {
+        roundRect(d.x, d.y, d.w, d.h, 12, "#1e293b", "#64748b");
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "800 12px Segoe UI, sans-serif";
+        ctx.fillText("ARRIVAL", d.x + 16, d.y + 28);
+        ctx.fillStyle = "#4ade80";
+        ctx.font = "900 24px Segoe UI, sans-serif";
+        ctx.fillText(d.timeText, d.x + 16, d.y + 62);
+        // Mini clock icon
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(d.x + d.w - 38, d.y + 46, 18, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(d.x + d.w - 38, d.y + 46);
+        ctx.lineTo(d.x + d.w - 38, d.y + 35);
+        ctx.moveTo(d.x + d.w - 38, d.y + 46);
+        ctx.lineTo(d.x + d.w - 28, d.y + 50);
+        ctx.stroke();
+        return;
+      }
+
+      if (d.type === "lockers") {
+        roundRect(d.x, d.y, d.w, d.h, 10, "#cbd5e1", "#64748b");
+        const cols = 5;
+        const lw = (d.w - 20) / cols;
+        for (let i = 0; i < cols; i++) {
+          const lx = d.x + 10 + i * lw;
+          roundRect(lx + 2, d.y + 8, lw - 6, d.h - 16, 4, "#f8fafc", "#94a3b8");
+          roundRect(lx + lw - 12, d.y + 38, 4, 14, 2, "#0077b6");
+        }
+        return;
+      }
+
+      if (d.type === "classroomDoor") {
+        roundRect(d.x + 25, d.y, d.w - 50, d.h, 10, "#ffffff", "#64748b");
+        roundRect(d.x + 42, d.y + 12, d.w - 84, 38, 6, "#e0f2fe", "#7dd3fc");
+        roundRect(d.x + d.w / 2 - 26, d.y + 56, 52, 24, 6, "#0077b6");
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 13px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(d.roomNum, d.x + d.w / 2, d.y + 73);
+        ctx.textAlign = "left";
+        return;
+      }
+
+      if (d.type === "cafeteriaBar") {
+        roundRect(d.x, d.y + 24, d.w, d.h - 24, 10, "#ffffff", "#94a3b8");
+        // Salad & food bowls on counter
+        const bowlColors = ["#22c55e", "#f97316", "#eab308", "#38bdf8"];
+        bowlColors.forEach((c, idx) => {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(d.x + 42 + idx * 54, d.y + 56, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+        // Canopy awning
+        roundRect(d.x + 10, d.y, d.w - 20, 22, 8, "#0077b6");
+        return;
+      }
+
+      if (d.type === "lunchTable") {
+        roundRect(d.x, d.y, d.w, d.h, 14, "#ffffff", "#94a3b8");
+        // Two lunch trays
+        roundRect(d.x + 14, d.y + 14, 52, 44, 6, "#e0f2fe", "#7dd3fc");
+        roundRect(d.x + 84, d.y + 14, 52, 44, 6, "#fef3c7", "#fcd34d");
+        return;
+      }
+
+      if (d.type === "bankFacade") {
+        roundRect(d.x, d.y, d.w, d.h, 12, "#ffffff", "#0284c7");
+        // Columns
+        [34, 96, 158, 204].forEach((cx) => {
+          roundRect(d.x + cx, d.y + 28, 12, 54, 4, "#e0f2fe", "#94a3b8");
+        });
+        // Roof pediment with $ emblem
+        roundRect(d.x + 14, d.y + 6, d.w - 28, 20, 6, "#0077b6");
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 13px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("$  CREDIT UNION  $", d.x + d.w / 2, d.y + 20);
+        ctx.textAlign = "left";
+        return;
+      }
+
+      if (d.type === "growthChart") {
+        roundRect(d.x, d.y, d.w, d.h, 12, "#0f172a", "#10b981");
+        // Rising bar chart bars
+        const heights = [18, 30, 44, 60];
+        heights.forEach((bh, i) => {
+          roundRect(d.x + 24 + i * 32, d.y + d.h - 14 - bh, 20, bh, 4, i === 3 ? "#10b981" : "#38bdf8");
+        });
+        ctx.fillStyle = "#4ade80";
+        ctx.font = "800 13px Segoe UI, sans-serif";
+        ctx.fillText("4.5% APY ↑", d.x + 22, d.y + 22);
+        return;
+      }
+
+      if (d.type === "bookshelf") {
+        roundRect(d.x, d.y, d.w, d.h, 10, "#ffffff", "#94a3b8");
+        const bookColors = ["#0284c7", "#10b981", "#f59e0b", "#6366f1", "#ec4899", "#0ea5e9"];
+        for (let row = 0; row < 2; row++) {
+          const ry = d.y + 12 + row * 40;
+          roundRect(d.x + 12, ry + 24, d.w - 24, 6, 3, "#cbd5e1");
+          for (let b = 0; b < 11; b++) {
+            roundRect(
+              d.x + 18 + b * 18,
+              ry + (b % 2) * 3,
+              13,
+              22 - (b % 2) * 3,
+              2,
+              bookColors[(b + row) % bookColors.length]
+            );
+          }
+        }
+        return;
+      }
+
+      if (d.type === "payrollDesk") {
+        roundRect(d.x, d.y, d.w, d.h, 12, "#ffffff", "#94a3b8");
+        // Register screen
+        roundRect(d.x + 22, d.y + 16, 62, 44, 8, "#0f172a");
+        ctx.fillStyle = "#4ade80";
+        ctx.font = "bold 11px monospace";
+        ctx.fillText("+$110.00", d.x + 28, d.y + 42);
+        // Receipt / paycheck slip
+        roundRect(d.x + 104, d.y + 18, 76, 56, 6, "#f8fafc", "#cbd5e1");
+        ctx.fillStyle = "#334155";
+        ctx.font = "bold 11px Segoe UI, sans-serif";
+        ctx.fillText("PAYCHECK", d.x + 114, d.y + 38);
+        ctx.fillStyle = "#059669";
+        ctx.fillText("50/50 SPLIT", d.x + 114, d.y + 58);
+      }
+    }
+
+    function drawCharacter(x, y, shirt, hair, phase, nameTag, hasQuest) {
+      const swing = Math.sin(phase) * 6;
+      const bob = Math.abs(Math.sin(phase)) * 2.5;
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 22, 15, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y + 5 - bob);
+      ctx.lineTo(x - 5 - swing, y + 20);
+      ctx.moveTo(x + 5, y + 5 - bob);
+      ctx.lineTo(x + 5 + swing, y + 20);
+      ctx.stroke();
+
+      roundRect(x - 11, y - 14 - bob, 22, 22, 7, shirt);
+
+      ctx.strokeStyle = shirt;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x - 11, y - 9 - bob);
+      ctx.lineTo(x - 15 + swing * 0.6, y + 4 - bob);
+      ctx.moveTo(x + 11, y - 9 - bob);
+      ctx.lineTo(x + 15 - swing * 0.6, y + 4 - bob);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fed7aa";
+      ctx.beginPath();
+      ctx.arc(x, y - 24 - bob, 10.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.arc(x, y - 26 - bob, 10.5, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      if (hasQuest) {
+        const floatY = Math.sin(state.tick * 0.1) * 4;
+        roundRect(x - 12, y - 62 + floatY, 24, 22, 8, "#f59e0b", "#ffffff");
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 14px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("!", x, y - 46 + floatY);
+      }
+
+      ctx.font = "bold 12px Segoe UI, sans-serif";
+      const tw = ctx.measureText(nameTag).width;
+      roundRect(x - tw / 2 - 8, y + 26, tw + 16, 18, 9, "rgba(15, 23, 42, 0.82)");
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(nameTag, x, y + 39);
+      ctx.textAlign = "left";
+    }
+
+    function draw() {
+      const scene = scenes[state.sceneIndex];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = scene.wallColor;
+      ctx.fillRect(0, 0, canvas.width, 165);
+      ctx.fillStyle = scene.floorColor;
+      ctx.fillRect(0, 165, canvas.width, canvas.height - 165);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillRect(0, 160, canvas.width, 8);
+
+      for (const d of scene.decor) {
+        drawIllustration(d);
+      }
+
+      const door = scene.exitDoor;
+      const isLast = state.sceneIndex === scenes.length - 1;
+      roundRect(
+        door.x - 30,
+        door.y - 46,
+        60,
+        92,
+        12,
+        door.unlocked ? "#d1fae5" : "#f1f5f9",
+        door.unlocked ? "#10b981" : "#94a3b8"
+      );
+      ctx.fillStyle = door.unlocked ? "#047857" : "#64748b";
+      ctx.font = "800 12px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(door.unlocked ? (isLast ? "FINISH" : "NEXT →") : "LOCKED", door.x, door.y + 4);
+      ctx.textAlign = "left";
+
+      const nearby = getNearbyInteractable();
+      for (const item of scene.interactables) {
+        const isNear = nearby && nearby.id === item.id;
+
+        if (isNear) {
+          ctx.beginPath();
+          ctx.arc(item.x, item.y + 5, 44 + Math.sin(state.tick * 0.12) * 3, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(0, 119, 182, 0.12)";
+          ctx.fill();
+        }
+
+        if (item.type === "object") {
+          roundRect(item.x - 44, item.y - 25, 88, 50, 12, "#ffffff", item.done ? "#10b981" : "#f59e0b");
+          ctx.font = "23px Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(item.icon, item.x, item.y + 8);
+          ctx.textAlign = "left";
+
+          if (!item.done) {
+            const floatY = Math.sin(state.tick * 0.1) * 4;
+            roundRect(item.x - 12, item.y - 56 + floatY, 24, 22, 8, "#f59e0b", "#ffffff");
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 14px Segoe UI, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("!", item.x, item.y - 40 + floatY);
+            ctx.textAlign = "left";
+          }
+        } else {
+          drawCharacter(item.x, item.y, item.shirt, item.hair, 0, item.name, !item.done);
+        }
+
+        if (isNear && !state.dialogueOpen) {
+          const prompt = "Press SPACE";
+          ctx.font = "bold 12px Segoe UI, sans-serif";
+          const pw = ctx.measureText(prompt).width + 16;
+          roundRect(item.x - pw / 2, item.y - 84, pw, 22, 8, "#0077b6");
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.fillText(prompt, item.x, item.y - 69);
+          ctx.textAlign = "left";
+        }
+      }
+
+      drawCharacter(leo.x, leo.y, "#0077b6", "#0f172a", leo.walkPhase, "Leo (You)", false);
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
