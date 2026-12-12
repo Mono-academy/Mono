@@ -291,6 +291,63 @@
         }
         .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); background: var(--bg-card); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+        /* My Finances Sandbox Styles */
+        .fin-tabs {
+            display: flex; gap: 8px; background: var(--bg-card-subtle); padding: 5px;
+            border-radius: 14px; border: 1px solid var(--border-subtle); margin-bottom: 20px;
+        }
+        .fin-tab-btn {
+            flex: 1; padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+            color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; font-family: 'Inter', sans-serif;
+        }
+        .fin-tab-btn.active {
+            background: var(--bg-card); color: var(--text-brand); box-shadow: var(--shadow-sm);
+        }
+        .fin-hero-card {
+            display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center;
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(14, 165, 233, 0.04));
+            border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 16px; margin-bottom: 18px;
+        }
+        @media (max-width: 560px) { .fin-hero-card { grid-template-columns: 1fr; text-align: center; } }
+        .fin-visual-box {
+            width: 132px; height: 96px; border-radius: 14px; overflow: hidden;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto; position: relative;
+        }
+        .fin-visual-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fin-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+        .fin-chip {
+            background: var(--bg-card-subtle); border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s; font-family: 'Inter', sans-serif;
+        }
+        .fin-chip:hover, .fin-chip.selected {
+            border-color: var(--primary); background: var(--primary-light); color: var(--text-brand);
+        }
+        .fin-cut-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);
+            border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+        }
+        .fin-cut-thumb {
+            width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+            border: 1px solid var(--border-color); background: var(--bg-card);
+            display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden;
+        }
+        .fin-stat-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+        }
+        @media (max-width: 560px) { .fin-stat-grid { grid-template-columns: 1fr; } }
+        .fin-stat-box {
+            background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);
+            border-radius: 14px; padding: 12px; text-align: left;
+        }
+        .fin-range {
+            width: 100%; accent-color: var(--primary); cursor: pointer; margin-top: 6px;
+        }
 
         /* Focus Timer Controls */
         .timer-display {
@@ -374,6 +431,130 @@
             <div class="timer-controls">
                 <button class="timer-btn timer-btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">Start Focus Session</button>
                 <button class="timer-btn timer-btn-secondary" onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Finances Sandbox Modal -->
+    <div id="finances-modal" class="modal-overlay" role="dialog" aria-labelledby="finances-modal-title">
+        <div class="modal-card" style="max-width: 680px;">
+            <button class="modal-close-icon" onclick="closeFinancesModal()" aria-label="Close My Finances">✕</button>
+            <h2 id="finances-modal-title" style="margin: 0 0 6px 0; font-size: 21px; font-weight: 800; text-align: center;">💰 My Finances Lab</h2>
+            <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 18px;">Turn everyday expense cuts into big purchases—and test what $5/day can grow into over time.</p>
+
+            <div class="fin-tabs" role="tablist">
+                <button type="button" class="fin-tab-btn active" id="fin-tab-goal" role="tab" aria-selected="true" onclick="switchFinancesTab('goal')">🎯 Cut-to-Buy Goal</button>
+                <button type="button" class="fin-tab-btn" id="fin-tab-invest" role="tab" aria-selected="false" onclick="switchFinancesTab('invest')">📈 $5/Day Investing</button>
+            </div>
+
+            <!-- Tab 1: Dream Goal + Expense Cuts -->
+            <div id="fin-panel-goal">
+                <div class="fin-hero-card">
+                    <div class="fin-visual-box" id="goal-visual-preview"></div>
+                    <div>
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-brand);">1. What Do You Want to Buy?</div>
+                        <div class="form-row" style="margin-top: 6px; margin-bottom: 0;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="fin-goal-name">Dream Item (type anything)</label>
+                                <input type="text" id="fin-goal-name" class="form-input" placeholder="e.g., Car, House, Gaming System..." oninput="onGoalNameInput()">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="fin-goal-price">Target Price ($)</label>
+                                <input type="number" id="fin-goal-price" class="form-input" min="1" step="10" value="800" oninput="renderFinancesGoal()">
+                            </div>
+                        </div>
+                        <div class="fin-chip-row" id="goal-preset-chips"></div>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <span style="font-size: 12px; font-weight: 800; color: var(--text-main);">2. Regular Expenses You Could Cut (Add 1 or More)</span>
+                        <span id="fin-cuts-count-badge" style="font-size: 11px; font-weight: 700; color: var(--text-brand); background: var(--primary-light); padding: 3px 10px; border-radius: 99px;">0 cuts</span>
+                    </div>
+
+                    <div class="fin-chip-row" id="expense-preset-chips" style="margin-bottom: 12px;"></div>
+
+                    <div class="form-row" style="grid-template-columns: 1.5fr 0.9fr 1fr auto; align-items: end; gap: 8px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="fin-cut-name">Expense Name</label>
+                            <input type="text" id="fin-cut-name" class="form-input" placeholder="e.g., Iced coffee, DoorDash" oninput="updateNewCutPreview()">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="fin-cut-amount">Amount ($)</label>
+                            <input type="number" id="fin-cut-amount" class="form-input" placeholder="6" min="0.5" step="0.5" oninput="updateNewCutPreview()">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="fin-cut-freq">How Often</label>
+                            <select id="fin-cut-freq" class="filter-select" style="margin-bottom: 0; padding: 10px;" onchange="updateNewCutPreview()">
+                                <option value="weekly">Per Week</option>
+                                <option value="biweekly">Every 2 Wks</option>
+                                <option value="monthly">Per Month</option>
+                                <option value="daily">Per Day</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="addExpenseCut()" style="background: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; height: 38px; white-space: nowrap;">+ Add Cut</button>
+                    </div>
+                    <div id="fin-new-cut-preview" style="font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 8px;"></div>
+
+                    <div id="fin-cuts-list" style="margin-top: 14px;"></div>
+                </div>
+
+                <div id="fin-goal-summary"></div>
+
+                <div style="margin-top: 14px; background: var(--bg-card-subtle); border: 1px dashed var(--border-color); border-radius: 14px; padding: 12px 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="font-size: 12px;">💡 Bonus Speed-Up: Extra Weekly Side Cash</strong>
+                        <button type="button" onclick="toggleBoostRow()" style="background: transparent; border: none; color: var(--text-brand); font-size: 11px; font-weight: 700; cursor: pointer;">Show / Hide</button>
+                    </div>
+                    <div id="fin-boost-controls" style="margin-top: 10px;">
+                        <label class="form-label" for="fin-extra-weekly" style="margin-bottom: 4px;">Add extra weekly savings from a side gig or allowance: <strong id="fin-extra-weekly-label">$0/wk</strong></label>
+                        <input type="range" id="fin-extra-weekly" class="fin-range" min="0" max="150" step="5" value="0" oninput="renderFinancesGoal()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Daily Investing Simulator ($5/day default) -->
+            <div id="fin-panel-invest" style="display: none;">
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(2, 132, 199, 0.08)); border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 18px; margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+                        <span style="font-size: 12px; font-weight: 800; color: var(--text-brand); text-transform: uppercase; letter-spacing: 0.05em;">Daily Compounding Experiment</span>
+                        <span style="font-size: 11px; color: var(--text-muted);">Default: $5 every single day</span>
+                    </div>
+
+                    <div class="form-row" style="margin-top: 14px;">
+                        <div class="form-group">
+                            <label class="form-label" for="inv-daily">Invest Every Day ($): <strong id="inv-daily-label">$5.00 / day</strong></label>
+                            <input type="number" id="inv-daily" class="form-input" min="0" max="500" step="1" value="5" oninput="syncInvestFromInput('daily')">
+                            <input type="range" id="inv-daily-range" class="fin-range" min="0" max="50" step="1" value="5" oninput="syncInvestFromRange('daily')">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="inv-years">Time Horizon (Years): <strong id="inv-years-label">10 yrs</strong></label>
+                            <input type="number" id="inv-years" class="form-input" min="1" max="50" step="1" value="10" oninput="syncInvestFromInput('years')">
+                            <input type="range" id="inv-years-range" class="fin-range" min="1" max="45" step="1" value="10" oninput="syncInvestFromRange('years')">
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="inv-rate">Est. Annual Return (%): <strong id="inv-rate-label">8%</strong></label>
+                            <input type="number" id="inv-rate" class="form-input" min="0" max="25" step="0.5" value="8" oninput="syncInvestFromInput('rate')">
+                            <input type="range" id="inv-rate-range" class="fin-range" min="0" max="15" step="0.5" value="8" oninput="syncInvestFromRange('rate')">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="inv-start">Starting Balance ($)</label>
+                            <input type="number" id="inv-start" class="form-input" min="0" step="25" value="0" oninput="renderFinancesInvest()">
+                            <div class="fin-chip-row" style="margin-top: 6px;">
+                                <button type="button" class="fin-chip" onclick="applyInvestPreset(5, 1, 7)">$5/day • 1 yr</button>
+                                <button type="button" class="fin-chip" onclick="applyInvestPreset(5, 5, 8)">$5/day • 5 yrs</button>
+                                <button type="button" class="fin-chip" onclick="applyInvestPreset(5, 10, 8)">$5/day • 10 yrs</button>
+                                <button type="button" class="fin-chip" onclick="applyInvestPreset(5, 20, 8)">$5/day • 20 yrs</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fin-invest-summary"></div>
             </div>
         </div>
     </div>
@@ -814,6 +995,9 @@
                     <button class="timer-trigger-btn" onclick="openTimerModal()" aria-label="Open Focus Timer">
                         ⏱️ <span id="header-timer-label">Focus Session</span>
                     </button>
+                    <button class="timer-trigger-btn" onclick="openFinancesModal()" aria-label="Open My Finances Lab">
+                        💰 <span>My Finances</span>
+                    </button>
                 </div>
 
                 <div class="utility-group-right gamification-bar">
@@ -860,123 +1044,542 @@
         let timerInterval = null;
         let isTimerRunning = false;
 
-        const curriculum = [
-            { id: "pf1.1", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.1: Reading a Paystub", desc: "Understanding gross vs. net pay, FICA taxes, and common deductions." },
-            { id: "pf1.2", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.2: Tax Basics", desc: "Standard deductions, W-2 vs 1099, and tax brackets." },
-            { id: "pf1.3", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.3: Earning Potential", desc: "Salary vs hourly, negotiation basics, and high-demand skills." },
+        // Visual SVG Artwork Helpers for Dream Goals & Expenses
+        function makeSvgDataUrl(svgString) {
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
+        }
 
-            { id: "pf2.1", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.1: Banking Fundamentals", desc: "Checking vs. savings, HYSAs, avoiding fees, and interest." },
-            { id: "pf2.2", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.2: Building a Budget", desc: "Intro to 50/30/20 rule and zero-based budgeting." },
-            { id: "pf2.3", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.3: Tracking & Mindset", desc: "Needs vs. wants, conscious spending, and overcoming impulse purchases." },
-
-            { id: "pf3.1", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.1: Credit Scores 101", desc: "FICO factors, renting/loans impact, and building credit safely." },
-            { id: "pf3.2", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.2: Credit Cards", desc: "Interest mechanics (APR), minimum payments, and grace periods." },
-            { id: "pf3.3", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.3: Managing Loans", desc: "Student & auto loans, compound interest, and Snowball vs. Avalanche strategies." },
-
-            { id: "pf4.1", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.1: Emergency Funds", desc: "Why 3–6 months of living expenses is essential and where to store it." },
-            { id: "pf4.2", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.2: Goal-Based Saving", desc: "Short-term vs. medium-term targets (buying a car, moving out, travel)." },
-            { id: "pf4.3", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.3: Opportunity Cost", desc: "Understanding the true cost of major life purchases." },
-
-            { id: "pf5.1", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.1: Compound Growth", desc: "How time in the market multiplies small contributions over decades." },
-            { id: "pf5.2", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.2: Account Types", desc: "Taxable brokerage, Roth IRA, Traditional IRA, and 401(k) matches." },
-            { id: "pf5.3", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.3: Asset Allocation", desc: "Index funds, ETFs, stocks, bonds, diversification, and risk tolerance." },
-
-            { id: "pf6.1", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.1: Insurance Basics", desc: "Overview of health, auto, renter's/homeowner's, and disability insurance." },
-            { id: "pf6.2", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.2: Consumer Protection", desc: "Identifying scams, identity theft prevention, and online security." },
-            { id: "pf6.3", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.3: Big Life Decisions", desc: "Financial reality of renting, buying vs leasing cars, and independent life systems." },
-
-            { id: "1.1", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.1: Introduction", desc: "Foundational concepts and basic accounting principles." },
-            { id: "1.2", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.2: The Accounting Equation", desc: "Assets, Liabilities, and Owner's Equity." },
-            { id: "1.3", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.3: T-Accounts System", desc: "Visualize debits and credits clearly." },
-            { id: "1.4", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.4: Journal and Ledger", desc: "Record and post financial transactions." },
-            { id: "1.5", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.5: The Trial Balance", desc: "Verify ledger accuracy before statements." },
-            { id: "1.6", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.6: Review and Quiz", desc: "Test your understanding of Module 1." },
-            
-            { id: "2.1", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.1: Intro to Financial Statements", desc: "Overview of core financial statements." },
-            { id: "2.2", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.2: The Income Statement", desc: "Revenues, expenses, and net income." },
-            { id: "2.3", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.3: The Balance Sheet", desc: "Organize assets, liabilities, and equity." },
-            { id: "2.4", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.4: Statement of Owner's Equity", desc: "Track capital changes over time." },
-            { id: "2.5", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.5: The Cash Flow Statement", desc: "Track cash from operating, investing, and financing." },
-            { id: "2.6", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.6: Module 2 Capstone", desc: "Construct integrated financial statements." },
-
-            { id: "3.1", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.1: Liquidity & Capital", desc: "Short-term financial health and liquidity ratios." },
-            { id: "3.2", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.2: Profitability Ratios", desc: "Assess margins and overall profit performance." },
-            { id: "3.3", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.3: Efficiency Ratios", desc: "Evaluate operational velocity and asset turns." },
-            { id: "3.4", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.4: Solvency Ratios", desc: "Long-term debt and structural solvency." },
-            { id: "3.5", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.5: Reading an Annual Report", desc: "Key disclosures and items inside a 10-K report." },
-            { id: "3.6", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.6: Investor Analysis", desc: "Evaluate target companies." },
-
-            { id: "4.1", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.1: Inventory Costing Methods", desc: "FIFO, LIFO, and Weighted Average." },
-            { id: "4.2", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.2: Depreciation & Amortization", desc: "Asset allocation rules and straight-line methods." },
-            { id: "4.3", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.3: Accounts Receivable & Bad Debt", desc: "Loss allowances and aging analysis." },
-            { id: "4.4", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.4: Liabilities", desc: "Current obligations vs. long-term debt." },
-            { id: "4.5", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.5: Corporate Equity", desc: "Capital stock, retained earnings, and treasury stock." },
-
-            { id: "5.1", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.1: Business Combinations", desc: "Mergers, acquisitions, and consolidated tracking." },
-            { id: "5.2", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.2: Deferred Taxes", desc: "Tax obligations vs. book-value accounting." },
-            { id: "5.3", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.3: Advanced Instruments", desc: "Financial derivatives and hedging techniques." },
-            { id: "5.4", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.4: Revenue Recognition", desc: "IFRS vs. US GAAP standards." },
-            { id: "5.5", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.5: Forensic Accounting", desc: "Data investigation and auditing internal controls." },
-            
-            { id: "final_exam", module: 6, track: "acct", modName: "Final Exam", name: "Final Examination", desc: "Comprehensive exam covering all topics." }
-        ];
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            checkWelcomeModal();
-            loadDashboard();
-            updateSidebarVisuals();
-            updateNotesBadge();
-            initHighlightListener();
-            updateGamificationStats();
-        });
-
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'mono_completed_games' || e.key === 'mono_completed_lessons') {
-                completedGames = JSON.parse(localStorage.getItem('mono_completed_games')) || [];
-                completedLessons = JSON.parse(localStorage.getItem('mono_completed_lessons')) || [];
-                updateGamificationStats();
+        const GOAL_VISUALS = {
+            car: {
+                label: 'Car',
+                emoji: '🚗',
+                defaultPrice: 6500,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="240" height="160" fill="#e0f2fe"/><ellipse cx="120" cy="128" rx="92" ry="12" fill="#bae6fd"/><path d="M46 106 L58 74 L92 54 L148 54 L178 76 L198 84 L202 108 Z" fill="url(#g)"/><path d="M66 76 L94 60 L120 60 L120 76 Z" fill="#f8fafc"/><path d="M126 60 L145 60 L166 76 L126 76 Z" fill="#f8fafc"/><circle cx="76" cy="110" r="18" fill="#0f172a"/><circle cx="76" cy="110" r="8" fill="#e2e8f0"/><circle cx="168" cy="110" r="18" fill="#0f172a"/><circle cx="168" cy="110" r="8" fill="#e2e8f0"/></svg>`)
+            },
+            house: {
+                label: 'House',
+                emoji: '🏡',
+                defaultPrice: 25000,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#fef9c3"/><rect y="122" width="240" height="38" fill="#bbf7d0"/><polygon points="50,82 120,34 190,82" fill="#e11d48"/><rect x="66" y="80" width="108" height="46" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="106" y="92" width="26" height="34" rx="2" fill="#0284c7"/><rect x="78" y="90" width="20" height="18" rx="2" fill="#bae6fd"/><rect x="142" y="90" width="20" height="18" rx="2" fill="#bae6fd"/></svg>`)
+            },
+            gaming: {
+                label: 'Gaming System',
+                emoji: '🎮',
+                defaultPrice: 550,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#ede9fe"/><rect x="44" y="52" width="152" height="68" rx="34" fill="#1e293b"/><circle cx="82" cy="86" r="16" fill="#334155"/><rect x="78" y="76" width="8" height="20" rx="2" fill="#38bdf8"/><rect x="72" y="82" width="20" height="8" rx="2" fill="#38bdf8"/><circle cx="154" cy="76" r="7" fill="#34d399"/><circle cx="168" cy="88" r="7" fill="#fb7185"/><circle cx="154" cy="100" r="7" fill="#60a5fa"/><circle cx="140" cy="88" r="7" fill="#fbbf24"/></svg>`)
+            },
+            laptop: {
+                label: 'Laptop',
+                emoji: '💻',
+                defaultPrice: 1100,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e2e8f0"/><rect x="54" y="34" width="132" height="82" rx="8" fill="#0f172a"/><rect x="62" y="42" width="116" height="66" rx="4" fill="#0284c7"/><rect x="28" y="116" width="184" height="12" rx="6" fill="#64748b"/></svg>`)
+            },
+            phone: {
+                label: 'Phone',
+                emoji: '📱',
+                defaultPrice: 900,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#dbeafe"/><rect x="86" y="20" width="68" height="120" rx="14" fill="#0f172a"/><rect x="92" y="30" width="56" height="96" rx="8" fill="#38bdf8"/><circle cx="120" cy="133" r="4" fill="#94a3b8"/></svg>`)
+            },
+            trip: {
+                label: 'Dream Trip',
+                emoji: '✈️',
+                defaultPrice: 1400,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#e0f7fa"/><circle cx="182" cy="40" r="18" fill="#facc15"/><path d="M40 104 L112 84 L154 44 L168 48 L142 82 L192 74 L200 84 L148 98 L166 122 L152 126 L124 102 L52 118 Z" fill="#0284c7"/></svg>`)
+            },
+            bike: {
+                label: 'Bike / Scooter',
+                emoji: '🛴',
+                defaultPrice: 450,
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#dcfce7"/><circle cx="68" cy="112" r="22" fill="none" stroke="#0f172a" stroke-width="6"/><circle cx="172" cy="112" r="22" fill="none" stroke="#0f172a" stroke-width="6"/><path d="M68 112 L110 72 L156 72 L172 112 M110 72 L124 112 L68 112 M156 72 L144 48 L162 48" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`)
             }
-        });
+        };
 
-        function initTheme() {
-            const savedTheme = localStorage.getItem('mono_theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            updateThemeToggleUI(savedTheme);
-        }
-
-        function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('mono_theme', newTheme);
-            updateThemeToggleUI(newTheme);
-        }
-
-        function updateThemeToggleUI(theme) {
-            document.getElementById('theme-toggle-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
-            document.getElementById('theme-toggle-label').textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
-        }
-
-        function updateGamificationStats() {
-            const today = new Date().toDateString();
-            const totalXP = (completedLessons.length * 10) + (completedGames.length * 10);
-            document.getElementById('xp-count').textContent = `${totalXP} XP`;
-
-            let dailyRecord = JSON.parse(localStorage.getItem('mono_daily_record')) || { date: today, count: 0 };
-            if (dailyRecord.date !== today) {
-                dailyRecord = { date: today, count: 0 };
-                localStorage.setItem('mono_daily_record', JSON.stringify(dailyRecord));
+        const EXPENSE_VISUALS = {
+            coffee: {
+                label: 'Coffee / Boba',
+                emoji: '🧋',
+                amount: 6,
+                freq: 'weekly',
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#fef3c7"/><path d="M36 44 L84 44 L76 98 L44 98 Z" fill="#ffffff" stroke="#92400e" stroke-width="3"/><path d="M40 58 L80 58 L76 96 L44 96 Z" fill="#d97706"/><circle cx="52" cy="86" r="4" fill="#1e293b"/><circle cx="64" cy="88" r="4" fill="#1e293b"/><circle cx="58" cy="78" r="4" fill="#1e293b"/><line x1="68" y1="22" x2="58" y2="58" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/></svg>`)
+            },
+            food: {
+                label: 'Takeout / Delivery',
+                emoji: '🍔',
+                amount: 14,
+                freq: 'weekly',
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#ffedd5"/><path d="M30 56 C30 36 90 36 90 56 Z" fill="#f59e0b"/><rect x="28" y="60" width="64" height="10" rx="5" fill="#16a34a"/><rect x="30" y="72" width="60" height="14" rx="6" fill="#d97706"/></svg>`)
+            },
+            subs: {
+                label: 'Subscriptions',
+                emoji: '📺',
+                amount: 16,
+                freq: 'monthly',
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#e0e7ff"/><rect x="24" y="32" width="72" height="50" rx="8" fill="#1e1b4b"/><polygon points="52,45 72,57 52,69" fill="#38bdf8"/><rect x="44" y="88" width="32" height="5" rx="2.5" fill="#6366f1"/></svg>`)
+            },
+            snacks: {
+                label: 'Snacks & Candy',
+                emoji: '🍫',
+                amount: 4,
+                freq: 'weekly',
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#fce7f3"/><rect x="34" y="28" width="52" height="64" rx="8" fill="#9d174d"/><rect x="42" y="42" width="36" height="36" rx="4" fill="#fbcfe8"/></svg>`)
+            },
+            rides: {
+                label: 'Rideshare / Gas',
+                emoji: '🚕',
+                amount: 15,
+                freq: 'weekly',
+                img: makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="18" fill="#fef9c3"/><rect x="44" y="34" width="32" height="10" rx="4" fill="#0f172a"/><path d="M26 74 L36 48 L84 48 L94 74 Z" fill="#eab308"/><circle cx="42" cy="78" r="8" fill="#0f172a"/><circle cx="78" cy="78" r="8" fill="#0f172a"/></svg>`)
             }
-            document.getElementById('daily-target').textContent = `${dailyRecord.count}/5 Completed Today`;
+        };
+
+        function matchGoalVisual(queryText) {
+            const q = (queryText || '').toLowerCase().trim();
+            if (!q) return { key: 'car', matched: true, ...GOAL_VISUALS.car };
+            if (q.includes('car') || q.includes('truck') || q.includes('auto') || q.includes('vehicle')) return { key: 'car', matched: true, ...GOAL_VISUALS.car };
+            if (q.includes('house') || q.includes('home') || q.includes('apartment') || q.includes('rent') || q.includes('condo')) return { key: 'house', matched: true, ...GOAL_VISUALS.house };
+            if (q.includes('game') || q.includes('gaming') || q.includes('ps5') || q.includes('xbox') || q.includes('nintendo') || q.includes('console')) return { key: 'gaming', matched: true, ...GOAL_VISUALS.gaming };
+            if (q.includes('laptop') || q.includes('macbook') || q.includes('computer') || q.includes('pc')) return { key: 'laptop', matched: true, ...GOAL_VISUALS.laptop };
+            if (q.includes('phone') || q.includes('iphone') || q.includes('android') || q.includes('galaxy')) return { key: 'phone', matched: true, ...GOAL_VISUALS.phone };
+            if (q.includes('trip') || q.includes('travel') || q.includes('flight') || q.includes('vacation')) return { key: 'trip', matched: true, ...GOAL_VISUALS.trip };
+            if (q.includes('bike') || q.includes('scooter') || q.includes('skateboard')) return { key: 'bike', matched: true, ...GOAL_VISUALS.bike };
+
+            // Custom fallback when there is no built-in image
+            const customSvg = makeSvgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect width="240" height="160" fill="#f1f5f9"/><rect x="44" y="28" width="152" height="104" rx="18" fill="url(#cg)"/><text x="120" y="88" font-size="34" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800">✦</text></svg>`);
+            return { key: 'custom', matched: false, label: queryText.trim(), emoji: '🎯', defaultPrice: 500, img: customSvg };
         }
 
-        function recordGameCompletion(gameId) {
-            if (!completedGames.includes(gameId)) {
-                completedGames.push(gameId);
-                localStorage.setItem('mono_completed_games', JSON.stringify(completedGames));
-                updateGamificationStats();
+        function matchExpenseVisual(queryText) {
+            const q = (queryText || '').toLowerCase().trim();
+            if (!q) return { key: 'custom', matched: false, emoji: '✂️', img: null };
+            if (q.includes('coffee') || q.includes('boba') || q.includes('tea') || q.includes('starbucks') || q.includes('latte')) return { key: 'coffee', matched: true, emoji: '🧋', img: EXPENSE_VISUALS.coffee.img };
+            if (q.includes('food') || q.includes('doordash') || q.includes('uber eats') || q.includes('takeout') || q.includes('lunch') || q.includes('burger') || q.includes('pizza')) return { key: 'food', matched: true, emoji: '🍔', img: EXPENSE_VISUALS.food.img };
+            if (q.includes('sub') || q.includes('netflix') || q.includes('spotify') || q.includes('streaming') || q.includes('app')) return { key: 'subs', matched: true, emoji: '📺', img: EXPENSE_VISUALS.subs.img };
+            if (q.includes('snack') || q.includes('candy') || q.includes('vending') || q.includes('chips') || q.includes('soda')) return { key: 'snacks', matched: true, emoji: '🍫', img: EXPENSE_VISUALS.snacks.img };
+            if (q.includes('uber') || q.includes('lyft') || q.includes('ride') || q.includes('gas') || q.includes('bus')) return { key: 'rides', matched: true, emoji: '🚕', img: EXPENSE_VISUALS.rides.img };
+            return { key: 'custom', matched: false, emoji: '✂️', img: null };
+        }
+
+        let financesState = JSON.parse(localStorage.getItem('mono_my_finances_v1')) || {
+            activeTab: 'goal',
+            goalName: 'Gaming System',
+            goalPrice: 550,
+            cuts: [
+                { id: 1, name: 'Coffee / Boba', amount: 6, freq: 'weekly' },
+                { id: 2, name: 'Takeout / Delivery', amount: 14, freq: 'weekly' }
+            ],
+            extraWeekly: 0,
+            showBoost: true,
+            investDaily: 5,
+            investYears: 10,
+            investRate: 8,
+            investStart: 0
+        };
+
+        function saveFinancesState() {
+            localStorage.setItem('mono_my_finances_v1', JSON.stringify(financesState));
+        }
+
+        function openFinancesModal() {
+            initFinancesUI();
+            document.getElementById('finances-modal').classList.add('active');
+        }
+
+        function closeFinancesModal() {
+            document.getElementById('finances-modal').classList.remove('active');
+        }
+
+        function switchFinancesTab(tab) {
+            financesState.activeTab = tab;
+            saveFinancesState();
+
+            const isGoal = tab === 'goal';
+            document.getElementById('fin-tab-goal').classList.toggle('active', isGoal);
+            document.getElementById('fin-tab-goal').setAttribute('aria-selected', isGoal);
+            document.getElementById('fin-tab-invest').classList.toggle('active', !isGoal);
+            document.getElementById('fin-tab-invest').setAttribute('aria-selected', !isGoal);
+
+            document.getElementById('fin-panel-goal').style.display = isGoal ? 'block' : 'none';
+            document.getElementById('fin-panel-invest').style.display = !isGoal ? 'block' : 'none';
+
+            if (isGoal) renderFinancesGoal();
+            else renderFinancesInvest();
+        }
+
+        function initFinancesUI() {
+            document.getElementById('fin-goal-name').value = financesState.goalName || '';
+            document.getElementById('fin-goal-price').value = financesState.goalPrice || 550;
+            document.getElementById('fin-extra-weekly').value = financesState.extraWeekly || 0;
+            document.getElementById('fin-boost-controls').style.display = financesState.showBoost !== false ? 'block' : 'none';
+
+            document.getElementById('inv-daily').value = financesState.investDaily ?? 5;
+            document.getElementById('inv-daily-range').value = Math.min(50, financesState.investDaily ?? 5);
+            document.getElementById('inv-years').value = financesState.investYears ?? 10;
+            document.getElementById('inv-years-range').value = Math.min(45, financesState.investYears ?? 10);
+            document.getElementById('inv-rate').value = financesState.investRate ?? 8;
+            document.getElementById('inv-rate-range').value = Math.min(15, financesState.investRate ?? 8);
+            document.getElementById('inv-start').value = financesState.investStart ?? 0;
+
+            // Render Goal Preset Chips
+            const goalChipsContainer = document.getElementById('goal-preset-chips');
+            goalChipsContainer.innerHTML = Object.entries(GOAL_VISUALS).map(([key, item]) => `
+                <button type="button" class="fin-chip" onclick="selectGoalPreset('${key}')">${item.emoji} ${item.label}</button>
+            `).join('');
+
+            // Render Expense Preset Chips
+            const expChipsContainer = document.getElementById('expense-preset-chips');
+            expChipsContainer.innerHTML = Object.entries(EXPENSE_VISUALS).map(([key, item]) => `
+                <button type="button" class="fin-chip" onclick="fillExpensePreset('${key}')">${item.emoji} ${item.label} ($${item.amount}/${item.freq === 'monthly' ? 'mo' : 'wk'})</button>
+            `).join('');
+
+            updateNewCutPreview();
+            switchFinancesTab(financesState.activeTab || 'goal');
+        }
+
+        function selectGoalPreset(key) {
+            const preset = GOAL_VISUALS[key];
+            if (!preset) return;
+            financesState.goalName = preset.label;
+            financesState.goalPrice = preset.defaultPrice;
+            document.getElementById('fin-goal-name').value = preset.label;
+            document.getElementById('fin-goal-price').value = preset.defaultPrice;
+            saveFinancesState();
+            renderFinancesGoal();
+        }
+
+        function onGoalNameInput() {
+            const val = document.getElementById('fin-goal-name').value;
+            financesState.goalName = val;
+            saveFinancesState();
+            renderFinancesGoal();
+        }
+
+        function fillExpensePreset(key) {
+            const preset = EXPENSE_VISUALS[key];
+            if (!preset) return;
+            document.getElementById('fin-cut-name').value = preset.label;
+            document.getElementById('fin-cut-amount').value = preset.amount;
+            document.getElementById('fin-cut-freq').value = preset.freq;
+            updateNewCutPreview();
+        }
+
+        function updateNewCutPreview() {
+            const nameVal = document.getElementById('fin-cut-name').value.trim();
+            const amtVal = parseFloat(document.getElementById('fin-cut-amount').value);
+            const freqVal = document.getElementById('fin-cut-freq').value;
+            const previewEl = document.getElementById('fin-new-cut-preview');
+
+            if (!nameVal && !amtVal) {
+                previewEl.innerHTML = `<span>Tip: Pick a preset chip above or type any expense name and dollar amount, then click <strong>+ Add Cut</strong>.</span>`;
+                return;
             }
+            const vis = matchExpenseVisual(nameVal);
+            const weeklyEq = cutToWeekly(amtVal || 0, freqVal);
+            const tag = vis.matched ? `Matched image: ${vis.label || nameVal}` : `Custom item: "${nameVal || 'Expense'}" (no preset image—ready to add!)`;
+            previewEl.innerHTML = `<span>${vis.emoji}</span> <span>${tag} • <strong>+$${weeklyEq.toFixed(2)}/wk</strong> saved</span>`;
+        }
+
+        function cutToWeekly(amount, freq) {
+            const amt = Math.max(0, parseFloat(amount) || 0);
+            if (freq === 'daily') return amt * 7;
+            if (freq === 'biweekly') return amt / 2;
+            if (freq === 'monthly') return (amt * 12) / 52;
+            return amt; // weekly
+        }
+
+        function freqShortLabel(freq) {
+            if (freq === 'daily') return '/day';
+            if (freq === 'biweekly') return '/2 wks';
+            if (freq === 'monthly') return '/mo';
+            return '/wk';
+        }
+
+        function addExpenseCut() {
+            const nameInput = document.getElementById('fin-cut-name');
+            const amtInput = document.getElementById('fin-cut-amount');
+            const freqInput = document.getElementById('fin-cut-freq');
+
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amtInput.value);
+            const freq = freqInput.value;
+
+            if (!name) {
+                alert("Please type the name of the expense you want to cut.");
+                nameInput.focus();
+                return;
+            }
+            if (!amount || amount <= 0) {
+                alert("Please enter how much that expense costs (greater than $0).");
+                amtInput.focus();
+                return;
+            }
+
+            financesState.cuts.push({
+                id: Date.now() + Math.random(),
+                name,
+                amount,
+                freq
+            });
+            saveFinancesState();
+
+            nameInput.value = '';
+            amtInput.value = '';
+            updateNewCutPreview();
+            renderFinancesGoal();
+        }
+
+        function removeExpenseCut(id) {
+            financesState.cuts = financesState.cuts.filter(c => c.id !== id);
+            saveFinancesState();
+            renderFinancesGoal();
+        }
+
+        function toggleBoostRow() {
+            financesState.showBoost = financesState.showBoost === false ? true : false;
+            document.getElementById('fin-boost-controls').style.display = financesState.showBoost ? 'block' : 'none';
+            saveFinancesState();
+        }
+
+        function renderFinancesGoal() {
+            const rawName = document.getElementById('fin-goal-name').value;
+            const goalPrice = Math.max(0, parseFloat(document.getElementById('fin-goal-price').value) || 0);
+            const extraWeekly = Math.max(0, parseFloat(document.getElementById('fin-extra-weekly').value) || 0);
+
+            financesState.goalName = rawName;
+            financesState.goalPrice = goalPrice;
+            financesState.extraWeekly = extraWeekly;
+            document.getElementById('fin-extra-weekly-label').textContent = `$${extraWeekly.toFixed(0)}/wk`;
+            saveFinancesState();
+
+            const visual = matchGoalVisual(rawName);
+            const displayGoalName = (rawName || '').trim() || 'Your Dream Item';
+            const badgeText = visual.matched ? `🖼️ ${visual.label}` : `✏️ Custom: ${displayGoalName}`;
+
+            document.getElementById('goal-visual-preview').innerHTML = `
+                <img src="${visual.img}" alt="${displayGoalName}">
+                <span style="position: absolute; bottom: 6px; left: 6px; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px;">${badgeText}</span>
+            `;
+
+            // Render active cuts list
+            const cutsListEl = document.getElementById('fin-cuts-list');
+            document.getElementById('fin-cuts-count-badge').textContent = `${financesState.cuts.length} ${financesState.cuts.length === 1 ? 'cut' : 'cuts'}`;
+
+            let totalCutsWeekly = 0;
+            if (financesState.cuts.length === 0) {
+                cutsListEl.innerHTML = `<div style="font-size: 12px; color: var(--text-muted); font-style: italic; padding: 8px 0;">No expense cuts added yet. Add at least one expense above to see how fast you can save up!</div>`;
+            } else {
+                cutsListEl.innerHTML = financesState.cuts.map(cut => {
+                    const wk = cutToWeekly(cut.amount, cut.freq);
+                    totalCutsWeekly += wk;
+                    const vis = matchExpenseVisual(cut.name);
+                    const thumbHtml = vis.img
+                        ? `<img src="${vis.img}" alt="${cut.name}" style="width: 100%; height: 100%; object-fit: cover;">`
+                        : `<span>${vis.emoji}</span>`;
+
+                    return `
+                        <div class="fin-cut-item">
+                            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                                <div class="fin-cut-thumb">${thumbHtml}</div>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 13px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${cut.name}</div>
+                                    <div style="font-size: 11px; color: var(--text-muted);">Cut: $${cut.amount.toFixed(2)}${freqShortLabel(cut.freq)} • <strong>~$${wk.toFixed(2)}/wk</strong></div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="removeExpenseCut(${cut.id})" style="background: #fee2e2; color: #dc2626; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;">Remove</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const totalWeekly = totalCutsWeekly + extraWeekly;
+            const totalMonthly = (totalWeekly * 52) / 12;
+            const summaryEl = document.getElementById('fin-goal-summary');
+
+            if (goalPrice <= 0) {
+                summaryEl.innerHTML = `<div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; font-size: 13px; color: var(--text-muted);">Enter a target price above $0 for <strong>${displayGoalName}</strong> to calculate your timeline.</div>`;
+                return;
+            }
+
+            if (totalWeekly <= 0) {
+                summaryEl.innerHTML = `
+                    <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; font-size: 13px;">
+                        <strong>Goal: ${displayGoalName} ($${goalPrice.toLocaleString()})</strong>
+                        <div style="color: var(--text-muted); margin-top: 4px;">Add a regular expense cut above (or slide extra weekly savings) to see how fast you can reach your goal.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const weeksNeeded = goalPrice / totalWeekly;
+            const daysNeeded = Math.ceil(weeksNeeded * 7);
+            const monthsNeeded = weeksNeeded / (52 / 12);
+
+            let timeHeadline = '';
+            if (weeksNeeded < 1) {
+                timeHeadline = `${daysNeeded} ${daysNeeded === 1 ? 'day' : 'days'}`;
+            } else if (weeksNeeded < 8) {
+                timeHeadline = `${weeksNeeded.toFixed(1)} weeks (~${daysNeeded} days)`;
+            } else {
+                timeHeadline = `${monthsNeeded.toFixed(1)} months (${Math.ceil(weeksNeeded)} weeks)`;
+            }
+
+            // Show per-cut breakdown if multiple cuts exist
+            let multiCutBreakdown = '';
+            if (financesState.cuts.length > 1) {
+                const rows = financesState.cuts.map(c => {
+                    const wk = cutToWeekly(c.amount, c.freq);
+                    const soloWeeks = goalPrice / wk;
+                    const soloMonths = soloWeeks / (52 / 12);
+                    const soloText = soloWeeks < 8 ? `${soloWeeks.toFixed(1)} wks` : `${soloMonths.toFixed(1)} mos`;
+                    return `<div style="display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border-subtle);"><span>${c.emoji || '✂️'} ${c.name} (+$${wk.toFixed(2)}/wk)</span><span style="color: var(--text-muted);">Alone: ${soloText}</span></div>`;
+                }).join('');
+                multiCutBreakdown = `
+                    <div style="margin-top: 12px; padding-top: 10px;">
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Stacked Cuts Effect</div>
+                        ${rows}
+                    </div>
+                `;
+            }
+
+            summaryEl.innerHTML = `
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-brand);">Estimated Time to Buy ${displayGoalName}</div>
+                            <div style="font-size: 24px; font-weight: 800; color: var(--text-main); margin-top: 2px;">${timeHeadline}</div>
+                        </div>
+                        <span style="background: var(--status-success-bg); color: var(--status-success-text); font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 99px;">Target: $${goalPrice.toLocaleString()}</span>
+                    </div>
+
+                    <div class="fin-stat-grid">
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Weekly Savings</div>
+                            <div style="font-size: 16px; font-weight: 800; color: var(--text-brand); margin-top: 2px;">$${totalWeekly.toFixed(2)}/wk</div>
+                        </div>
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Monthly Savings</div>
+                            <div style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-top: 2px;">~$${totalMonthly.toFixed(0)}/mo</div>
+                        </div>
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Saved in 1 Year</div>
+                            <div style="font-size: 16px; font-weight: 800; color: #10b981; margin-top: 2px;">$${(totalWeekly * 52).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                        </div>
+                    </div>
+                    ${multiCutBreakdown}
+                </div>
+            `;
+        }
+
+        function syncInvestFromInput(field) {
+            const numEl = document.getElementById(`inv-${field}`);
+            const rangeEl = document.getElementById(`inv-${field}-range`);
+            const val = parseFloat(numEl.value);
+            if (!isNaN(val) && rangeEl) {
+                rangeEl.value = Math.max(parseFloat(rangeEl.min), Math.min(parseFloat(rangeEl.max), val));
+            }
+            renderFinancesInvest();
+        }
+
+        function syncInvestFromRange(field) {
+            const numEl = document.getElementById(`inv-${field}`);
+            const rangeEl = document.getElementById(`inv-${field}-range`);
+            numEl.value = rangeEl.value;
+            renderFinancesInvest();
+        }
+
+        function applyInvestPreset(daily, years, rate) {
+            financesState.investDaily = daily;
+            financesState.investYears = years;
+            financesState.investRate = rate;
+            document.getElementById('inv-daily').value = daily;
+            document.getElementById('inv-daily-range').value = Math.min(50, daily);
+            document.getElementById('inv-years').value = years;
+            document.getElementById('inv-years-range').value = Math.min(45, years);
+            document.getElementById('inv-rate').value = rate;
+            document.getElementById('inv-rate-range').value = Math.min(15, rate);
+            saveFinancesState();
+            renderFinancesInvest();
+        }
+
+        function renderFinancesInvest() {
+            const daily = Math.max(0, parseFloat(document.getElementById('inv-daily').value) || 0);
+            const years = Math.max(1, Math.min(60, parseInt(document.getElementById('inv-years').value, 10) || 1));
+            const annualRatePct = Math.max(0, parseFloat(document.getElementById('inv-rate').value) || 0);
+            const startBal = Math.max(0, parseFloat(document.getElementById('inv-start').value) || 0);
+
+            financesState.investDaily = daily;
+            financesState.investYears = years;
+            financesState.investRate = annualRatePct;
+            financesState.investStart = startBal;
+            saveFinancesState();
+
+            document.getElementById('inv-daily-label').textContent = `$${daily.toFixed(2)} / day`;
+            document.getElementById('inv-years-label').textContent = `${years} ${years === 1 ? 'yr' : 'yrs'}`;
+            document.getElementById('inv-rate-label').textContent = `${annualRatePct}%`;
+
+            // Simulate day-by-day compounding (365 days/year)
+            const r = annualRatePct / 100;
+            const dailyRate = r / 365;
+            let balance = startBal;
+            let totalContributions = startBal;
+            const yearlyMilestones = [];
+
+            for (let y = 1; y <= years; y++) {
+                for (let d = 1; d <= 365; d++) {
+                    balance = balance * (1 + dailyRate) + daily;
+                    totalContributions += daily;
+                }
+                if (years <= 12 || y === 1 || y === 5 || y === 10 || y === 15 || y === 20 || y === 30 || y === years) {
+                    yearlyMilestones.push({
+                        year: y,
+                        balance,
+                        contributed: totalContributions,
+                        earnings: balance - totalContributions
+                    });
+                }
+            }
+
+            const totalEarnings = Math.max(0, balance - totalContributions);
+            const formatMoney = (n) => '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const milestoneRows = yearlyMilestones.map(m => `
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 7px 0; border-bottom: 1px solid var(--border-subtle);">
+                    <span><strong>Year ${m.year}</strong> <span style="color: var(--text-muted);">(${formatMoney(m.contributed)} put in)</span></span>
+                    <span style="font-weight: 800; color: var(--text-brand);">${formatMoney(m.balance)} <span style="font-size: 11px; font-weight: 600; color: #10b981;">(+${formatMoney(m.earnings)})</span></span>
+                </div>
+            `).join('');
+
+            document.getElementById('fin-invest-summary').innerHTML = `
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-brand);">Projected Balance After ${years} ${years === 1 ? 'Year' : 'Years'}</div>
+                            <div style="font-size: 26px; font-weight: 800; color: var(--text-main); margin-top: 2px;">${formatMoney(balance)}</div>
+                        </div>
+                        <span style="background: var(--status-success-bg); color: var(--status-success-text); font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 99px;">Est. Earnings: +${formatMoney(totalEarnings)}</span>
+                    </div>
+
+                    <div class="fin-stat-grid">
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Total Put In</div>
+                            <div style="font-size: 15px; font-weight: 800; color: var(--text-main); margin-top: 2px;">${formatMoney(totalContributions)}</div>
+                        </div>
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Investment Growth</div>
+                            <div style="font-size: 15px; font-weight: 800; color: #10b981; margin-top: 2px;">+${formatMoney(totalEarnings)}</div>
+                        </div>
+                        <div class="fin-stat-box">
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Avg. Monthly Invest</div>
+                            <div style="font-size: 15px; font-weight: 800; color: var(--text-brand); margin-top: 2px;">~$${((daily * 365) / 12).toFixed(0)}/mo</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 14px;">
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Growth Milestones</div>
+                        ${milestoneRows}
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px;">*Educational simulation assuming steady daily contributions and compounded annual returns. Real market returns vary.</div>
+                </div>
+            `;
         }
 
         function checkWelcomeModal() {
