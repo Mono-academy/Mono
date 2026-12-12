@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mono Academy — Payday: A Story Adventure</title>
+  <style>
+    :root {
+      --blue: #0077b6;
+      --blue-dark: #025b8c;
+      --blue-light: #e0f2fe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top HUD Bar */
+    .hud {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .brand span { color: var(--blue); }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.cash { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-pill.stress { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+    .stat-pill.xp { color: #d97706; background: #fffbeb; border-color: #fde68a; }
+
+    /* Viewport Area */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Start Screen & End Screen Overlays */
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 30;
+    }
+
+    .overlay-screen.hidden { display: none; }
+
+    .card-box {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .card-box h1 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .how-to-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    @media (max-width: 560px) {
+      .how-to-grid { grid-template-columns: 1fr; }
+    }
+
+    .how-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .how-step strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .how-step span {
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 119, 182, 0.28);
+      transition: 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    /* RPG Bottom Dialogue Box */
+    .dialogue-box {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid var(--blue);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.28);
+      display: none;
+      z-index: 20;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    .dialogue-box.open { display: block; }
+
+    @keyframes slideUp {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .speaker-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .avatar-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .speaker-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .speaker-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dialogue-text {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.14s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice-btn:hover {
+      background: var(--blue-light);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    .choice-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Footer Controls Bar */
+    .controls-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .objective-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .objective-text span {
+      color: var(--blue);
+    }
+
+    .control-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .move-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .move-btn:active { background: #e2e8f0; }
+
+    .action-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .action-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .summary-list {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top HUD -->
+    <div class="hud">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div>Mono <span>Academy</span></div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill">📍 <span id="hudLocation">Room 1: Your Apartment</span></div>
+        <div class="stat-pill cash">💵 $<span id="hudCash">650</span></div>
+        <div class="stat-pill stress">😰 Stress: <span id="hudStress">20</span>%</div>
+        <div class="stat-pill xp">⚡ <span id="hudXp">0</span> XP</div>
+      </div>
+    </div>
+
+    <!-- Main Game Viewport -->
+    <div class="stage-wrap">
+      <canvas id="gameCanvas" width="920" height="518"></canvas>
+
+      <!-- Start Screen with Clear Directions -->
+      <div class="overlay-screen" id="startScreen">
+        <div class="card-box">
+          <div class="badge">Interactive Story · Episode 1</div>
+          <h1>First Paycheck Friday</h1>
+          <p>You just got paid <strong>$650</strong> for the week. Walk through your apartment, down the street, and into the campus cafe—make smart money choices before the day ends.</p>
+          <div class="how-to-grid">
+            <div class="how-step">
+              <strong>1. Walk Around</strong>
+              <span>Use <b>Arrow Keys</b> or <b>W A S D</b> (or the buttons below) to move Leo.</span>
+            </div>
+            <div class="how-step">
+              <strong>2. Talk & Inspect</strong>
+              <span>Walk near people or glowing items and press <b>Space</b> to interact.</span>
+            </div>
+            <div class="how-step">
+              <strong>3. Go Next Place</strong>
+              <span>Once you finish a room, walk through the green <b>EXIT</b> door to advance.</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="startBtn">Start Episode 1 →</button>
+        </div>
+      </div>
+
+      <!-- End Summary Screen -->
+      <div class="overlay-screen hidden" id="endScreen">
+        <div class="card-box">
+          <div class="badge">Episode Complete!</div>
+          <h1 id="endTitle">You Survived Payday!</h1>
+          <p id="endSubtitle">Here is how your everyday choices affected your wallet and stress level:</p>
+          <div class="summary-list" id="summaryList"></div>
+          <button class="btn-primary" id="replayBtn">Play Again to Try Different Choices</button>
+        </div>
+      </div>
+
+      <!-- RPG Dialogue Box -->
+      <div class="dialogue-box" id="dialogueBox">
+        <div class="speaker-header">
+          <div class="avatar-dot" id="speakerAvatar">!</div>
+          <div>
+            <div class="speaker-name" id="speakerName">Character</div>
+            <div class="speaker-role" id="speakerRole">Role</div>
+          </div>
+        </div>
+        <div class="dialogue-text" id="dialogueText">Dialogue goes here.</div>
+        <div class="choices-list" id="choicesList"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Objective & Controls -->
+    <div class="controls-footer">
+      <div class="objective-text">Goal: <span id="objectiveText">Walk to the desk to check your electric bill.</span></div>
+      <div class="control-buttons">
+        <button class="move-btn" data-key="arrowleft">←</button>
+        <button class="move-btn" data-key="arrowup">↑</button>
+        <button class="move-btn" data-key="arrowdown">↓</button>
+        <button class="move-btn" data-key="arrowright">→</button>
+        <button class="action-btn" id="interactBtn" disabled>Interact (Space)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Game State
+    const state = {
+      started: false,
+      dialogueOpen: false,
+      sceneIndex: 0,
+      cash: 650,
+      stress: 20,
+      xp: 0,
+      history: [],
+      tick: 0
+    };
+
+    // Main Character (Leo)
+    const leo = {
+      x: 130,
+      y: 280,
+      speed: 3.8,
+      walkPhase: 0,
+      facing: 1
+    };
+
+    // 3 Distinct Story Locations
+    const scenes = [
+      {
+        name: "Room 1: Your Apartment",
+        floorColor: "#f8fafc",
+        wallColor: "#e2e8f0",
+        accentColor: "#0077b6",
+        objective: "Walk to your Desk to check the mail before leaving.",
+        nextObjective: "Walk to the green EXIT door on the right to head outside.",
+        exitDoor: { x: 860, y: 260, unlocked: false },
+        decor: [
+          { type: "bed", x: 60, y: 120, w: 130, h: 85, label: "Bed" },
+          { type: "rug", x: 340, y: 230, w: 220, h: 120, label: "" },
+          { type: "plant", x: 760, y: 125, w: 42, h: 42, label: "" }
+        ],
+        interactables: [
+          {
+            id: "bill_desk",
+            x: 450,
+            y: 165,
+            type: "object",
+            color: "#f59e0b",
+            icon: "✉️",
+            name: "Apartment Desk & Utility Bill",
+            role: "Due Today · $110 Electric Bill",
+            done: false,
+            text: "You spot an envelope on your desk: your $110 electric bill is due tonight. Paying late adds a $35 penalty fee.",
+            choices: [
+              {
+                label: "Pay the $110 bill right now",
+                tag: "-$110 Cash · -5% Stress · +50 XP",
+                cash: -110,
+                stress: -5,
+                xp: 50,
+                note: "Paid electric bill on time ($110) and avoided a $35 late fee.",
+                reply: "Nice! Bill paid in full. Your credit stays spotless and you saved $35 in late fees."
+              },
+              {
+                label: "Ignore it until next month so you have more spending cash today",
+                tag: "+$35 Late Fee Later · +15% Stress · +10 XP",
+                cash: -145,
+                stress: 15,
+                xp: 10,
+                note: "Delayed electric bill and got hit with a $35 late fee ($145 total).",
+                reply: "Oof—putting it off triggers an automatic $35 late penalty on your account."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Scene 2: Downtown Street",
+        floorColor: "#e2e8f0",
+        wallColor: "#bae6fd",
+        accentColor: "#0284c7",
+        objective: "Walk over and talk to your friend Maya on the sidewalk.",
+        nextObjective: "Continue right to the Campus Cafe entrance.",
+        exitDoor: { x: 860, y: 290, unlocked: false },
+        decor: [
+          { type: "shop", x: 140, y: 80, w: 210, h: 95, label: "👟 SNEAKER DROP SHOP" },
+          { type: "bank", x: 520, y: 80, w: 220, h: 95, label: "🏦 MONO CREDIT UNION" }
+        ],
+        interactables: [
+          {
+            id: "maya_npc",
+            x: 430,
+            y: 280,
+            type: "person",
+            shirt: "#ec4899",
+            hair: "#1e293b",
+            icon: "M",
+            name: "Maya",
+            role: "Classmate · Outside Sneaker Shop",
+            done: false,
+            text: "Hey Leo! Those limited-edition sneakers just dropped for $220—or you can split it into 4 'easy' Buy-Now-Pay-Later payments. What are you doing?",
+            choices: [
+              {
+                label: "Skip the sneakers and transfer $150 into High-Yield Savings next door",
+                tag: "-$150 to Savings · +60 XP",
+                cash: -150,
+                stress: -10,
+                xp: 60,
+                note: "Skipped impulse sneakers and saved $150 in High-Yield Savings.",
+                reply: "Maya: 'Honestly respect. Watching savings grow beats stressing over shoe payments.'"
+              },
+              {
+                label: "Buy the $220 sneakers using Buy-Now-Pay-Later",
+                tag: "-$220 Debt · +18% Stress · +15 XP",
+                cash: -220,
+                stress:
