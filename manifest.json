@@ -9,7 +9,7 @@
   "orientation": "any",
   "dir": "ltr",
   "background_color": "#0b0d12",
-  "theme_color": "#f5a623",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/Mono-academy/Mono/main/icon-512.png",
