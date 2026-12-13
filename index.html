@@ -264,6 +264,9 @@
             padding: 32px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle); position: relative;
             max-height: 90vh; overflow-y: auto;
         }
+        .modal-card-finances {
+            width: 94%; max-width: 820px; min-height: 68vh; padding: 36px;
+        }
         .welcome-title { margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: var(--text-main); }
         .welcome-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
         .welcome-btn {
@@ -299,21 +302,21 @@
             border-radius: 14px; border: 1px solid var(--border-subtle); margin-bottom: 20px;
         }
         .fin-tab-btn {
-            flex: 1; padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
-            color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+            flex: 1; padding: 11px 14px; border-radius: 10px; border: none; background: transparent;
+            color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer;
             transition: all 0.2s; font-family: 'Inter', sans-serif;
         }
         .fin-tab-btn.active {
             background: var(--bg-card); color: var(--text-brand); box-shadow: var(--shadow-sm);
         }
         .fin-hero-card {
-            display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center;
+            display: grid; grid-template-columns: 160px 1fr; gap: 18px; align-items: center;
             background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(14, 165, 233, 0.04));
-            border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 16px; margin-bottom: 18px;
+            border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 18px; margin-bottom: 18px;
         }
-        @media (max-width: 560px) { .fin-hero-card { grid-template-columns: 1fr; text-align: center; } }
+        @media (max-width: 600px) { .fin-hero-card { grid-template-columns: 1fr; text-align: center; } }
         .fin-visual-box {
-            width: 132px; height: 96px; border-radius: 14px; overflow: hidden;
+            width: 160px; height: 112px; border-radius: 14px; overflow: hidden;
             background: var(--bg-card); border: 1px solid var(--border-color);
             display: flex; align-items: center; justify-content: center; margin: 0 auto; position: relative;
         }
@@ -321,7 +324,7 @@
         .fin-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
         .fin-chip {
             background: var(--bg-card-subtle); border: 1px solid var(--border-color); color: var(--text-main);
-            padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer;
+            padding: 6px 11px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer;
             transition: all 0.15s; font-family: 'Inter', sans-serif;
         }
         .fin-chip:hover, .fin-chip.selected {
@@ -333,17 +336,17 @@
             border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
         }
         .fin-cut-thumb {
-            width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+            width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
             border: 1px solid var(--border-color); background: var(--bg-card);
             display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden;
         }
         .fin-stat-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px;
         }
         @media (max-width: 560px) { .fin-stat-grid { grid-template-columns: 1fr; } }
         .fin-stat-box {
             background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);
-            border-radius: 14px; padding: 12px; text-align: left;
+            border-radius: 14px; padding: 14px; text-align: left;
         }
         .fin-range {
             width: 100%; accent-color: var(--primary); cursor: pointer; margin-top: 6px;
@@ -435,12 +438,12 @@
         </div>
     </div>
 
-    <!-- My Finances Sandbox Modal -->
+    <!-- My Finances Large Popup Modal -->
     <div id="finances-modal" class="modal-overlay" role="dialog" aria-labelledby="finances-modal-title">
-        <div class="modal-card" style="max-width: 680px;">
+        <div class="modal-card modal-card-finances">
             <button class="modal-close-icon" onclick="closeFinancesModal()" aria-label="Close My Finances">✕</button>
-            <h2 id="finances-modal-title" style="margin: 0 0 6px 0; font-size: 21px; font-weight: 800; text-align: center;">💰 My Finances Lab</h2>
-            <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 18px;">Turn everyday expense cuts into big purchases—and test what $5/day can grow into over time.</p>
+            <h2 id="finances-modal-title" style="margin: 0 0 6px 0; font-size: 23px; font-weight: 800; text-align: center;">💰 My Finances</h2>
+            <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 20px;">See how cutting everyday expenses helps you buy what you want—and explore what $5/day can grow into.</p>
 
             <div class="fin-tabs" role="tablist">
                 <button type="button" class="fin-tab-btn active" id="fin-tab-goal" role="tab" aria-selected="true" onclick="switchFinancesTab('goal')">🎯 Cut-to-Buy Goal</button>
@@ -467,15 +470,15 @@
                     </div>
                 </div>
 
-                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 18px; margin-bottom: 16px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                        <span style="font-size: 12px; font-weight: 800; color: var(--text-main);">2. Regular Expenses You Could Cut (Add 1 or More)</span>
+                        <span style="font-size: 13px; font-weight: 800; color: var(--text-main);">2. Regular Expenses You Could Cut (Add 1 or More)</span>
                         <span id="fin-cuts-count-badge" style="font-size: 11px; font-weight: 700; color: var(--text-brand); background: var(--primary-light); padding: 3px 10px; border-radius: 99px;">0 cuts</span>
                     </div>
 
                     <div class="fin-chip-row" id="expense-preset-chips" style="margin-bottom: 12px;"></div>
 
-                    <div class="form-row" style="grid-template-columns: 1.5fr 0.9fr 1fr auto; align-items: end; gap: 8px;">
+                    <div class="form-row" style="grid-template-columns: 1.6fr 0.9fr 1fr auto; align-items: end; gap: 8px;">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="fin-cut-name">Expense Name</label>
                             <input type="text" id="fin-cut-name" class="form-input" placeholder="e.g., Iced coffee, DoorDash" oninput="updateNewCutPreview()">
@@ -493,7 +496,7 @@
                                 <option value="daily">Per Day</option>
                             </select>
                         </div>
-                        <button type="button" onclick="addExpenseCut()" style="background: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; height: 38px; white-space: nowrap;">+ Add Cut</button>
+                        <button type="button" onclick="addExpenseCut()" style="background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; height: 38px; white-space: nowrap;">+ Add Cut</button>
                     </div>
                     <div id="fin-new-cut-preview" style="font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 8px;"></div>
 
@@ -516,7 +519,7 @@
 
             <!-- Tab 2: Daily Investing Simulator ($5/day default) -->
             <div id="fin-panel-invest" style="display: none;">
-                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(2, 132, 199, 0.08)); border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 18px; margin-bottom: 16px;">
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(2, 132, 199, 0.08)); border: 1px solid var(--border-sidebar); border-radius: 18px; padding: 20px; margin-bottom: 16px;">
                     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
                         <span style="font-size: 12px; font-weight: 800; color: var(--text-brand); text-transform: uppercase; letter-spacing: 0.05em;">Daily Compounding Experiment</span>
                         <span style="font-size: 11px; color: var(--text-muted);">Default: $5 every single day</span>
@@ -995,7 +998,7 @@
                     <button class="timer-trigger-btn" onclick="openTimerModal()" aria-label="Open Focus Timer">
                         ⏱️ <span id="header-timer-label">Focus Session</span>
                     </button>
-                    <button class="timer-trigger-btn" onclick="openFinancesModal()" aria-label="Open My Finances Lab">
+                    <button class="timer-trigger-btn" onclick="openFinancesModal()" aria-label="Open My Finances">
                         💰 <span>My Finances</span>
                     </button>
                 </div>
@@ -1040,6 +1043,67 @@
         let timerSeconds = 25 * 60;
         let timerInterval = null;
         let isTimerRunning = false;
+
+        const curriculum = [
+            { id: "pf1.1", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.1: Reading a Paystub", desc: "Understanding gross vs. net pay, FICA taxes, and common deductions." },
+            { id: "pf1.2", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.2: Tax Basics", desc: "Standard deductions, W-2 vs 1099, and tax brackets." },
+            { id: "pf1.3", module: "PF1", track: "pf", modName: "Income & Taxes", name: "Lesson 1.3: Earning Potential", desc: "Salary vs hourly, negotiation basics, and high-demand skills." },
+
+            { id: "pf2.1", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.1: Banking Fundamentals", desc: "Checking vs. savings, HYSAs, avoiding fees, and interest." },
+            { id: "pf2.2", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.2: Building a Budget", desc: "Intro to 50/30/20 rule and zero-based budgeting." },
+            { id: "pf2.3", module: "PF2", track: "pf", modName: "Cash Flow & Banking", name: "Lesson 2.3: Tracking & Mindset", desc: "Needs vs. wants, conscious spending, and overcoming impulse purchases." },
+
+            { id: "pf3.1", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.1: Credit Scores 101", desc: "FICO factors, renting/loans impact, and building credit safely." },
+            { id: "pf3.2", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.2: Credit Cards", desc: "Interest mechanics (APR), minimum payments, and grace periods." },
+            { id: "pf3.3", module: "PF3", track: "pf", modName: "Debt & Credit", name: "Lesson 3.3: Managing Loans", desc: "Student & auto loans, compound interest, and Snowball vs. Avalanche strategies." },
+
+            { id: "pf4.1", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.1: Emergency Funds", desc: "Why 3–6 months of living expenses is essential and where to store it." },
+            { id: "pf4.2", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.2: Goal-Based Saving", desc: "Short-term vs. medium-term targets (buying a car, moving out, travel)." },
+            { id: "pf4.3", module: "PF4", track: "pf", modName: "Savings & Goals", name: "Lesson 4.3: Opportunity Cost", desc: "Understanding the true cost of major life purchases." },
+
+            { id: "pf5.1", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.1: Compound Growth", desc: "How time in the market multiplies small contributions over decades." },
+            { id: "pf5.2", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.2: Account Types", desc: "Taxable brokerage, Roth IRA, Traditional IRA, and 401(k) matches." },
+            { id: "pf5.3", module: "PF5", track: "pf", modName: "Investing & Wealth", name: "Lesson 5.3: Asset Allocation", desc: "Index funds, ETFs, stocks, bonds, diversification, and risk tolerance." },
+
+            { id: "pf6.1", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.1: Insurance Basics", desc: "Overview of health, auto, renter's/homeowner's, and disability insurance." },
+            { id: "pf6.2", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.2: Consumer Protection", desc: "Identifying scams, identity theft prevention, and online security." },
+            { id: "pf6.3", module: "PF6", track: "pf", modName: "Protection & Life", name: "Lesson 6.3: Big Life Decisions", desc: "Financial reality of renting, buying vs leasing cars, and independent life systems." },
+
+            { id: "1.1", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.1: Introduction", desc: "Foundational concepts and basic accounting principles." },
+            { id: "1.2", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.2: The Accounting Equation", desc: "Assets, Liabilities, and Owner's Equity." },
+            { id: "1.3", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.3: T-Accounts System", desc: "Visualize debits and credits clearly." },
+            { id: "1.4", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.4: Journal and Ledger", desc: "Record and post financial transactions." },
+            { id: "1.5", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.5: The Trial Balance", desc: "Verify ledger accuracy before statements." },
+            { id: "1.6", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.6: Review and Quiz", desc: "Test your understanding of Module 1." },
+            
+            { id: "2.1", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.1: Intro to Financial Statements", desc: "Overview of core financial statements." },
+            { id: "2.2", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.2: The Income Statement", desc: "Revenues, expenses, and net income." },
+            { id: "2.3", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.3: The Balance Sheet", desc: "Organize assets, liabilities, and equity." },
+            { id: "2.4", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.4: Statement of Owner's Equity", desc: "Track capital changes over time." },
+            { id: "2.5", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.5: The Cash Flow Statement", desc: "Track cash from operating, investing, and financing." },
+            { id: "2.6", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.6: Module 2 Capstone", desc: "Construct integrated financial statements." },
+
+            { id: "3.1", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.1: Liquidity & Capital", desc: "Short-term financial health and liquidity ratios." },
+            { id: "3.2", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.2: Profitability Ratios", desc: "Assess margins and overall profit performance." },
+            { id: "3.3", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.3: Efficiency Ratios", desc: "Evaluate operational velocity and asset turns." },
+            { id: "3.4", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.4: Solvency Ratios", desc: "Long-term debt and structural solvency." },
+            { id: "3.5", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.5: Reading an Annual Report", desc: "Key disclosures and items inside a 10-K report." },
+            { id: "3.6", module: 3, track: "acct", modName: "Ratio & Health", name: "Lesson 3.6: Investor Analysis", desc: "Evaluate target companies." },
+
+            { id: "4.1", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.1: Inventory Costing Methods", desc: "FIFO, LIFO, and Weighted Average." },
+            { id: "4.2", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.2: Depreciation & Amortization", desc: "Asset allocation rules and straight-line methods." },
+            { id: "4.3", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.3: Accounts Receivable & Bad Debt", desc: "Loss allowances and aging analysis." },
+            { id: "4.4", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.4: Liabilities", desc: "Current obligations vs. long-term debt." },
+            { id: "4.5", module: 4, track: "acct", modName: "Assets & Liabilities", name: "Lesson 4.5: Corporate Equity", desc: "Capital stock, retained earnings, and treasury stock." },
+
+            { id: "5.1", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.1: Business Combinations", desc: "Mergers, acquisitions, and consolidated tracking." },
+            { id: "5.2", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.2: Deferred Taxes", desc: "Tax obligations vs. book-value accounting." },
+            { id: "5.3", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.3: Advanced Instruments", desc: "Financial derivatives and hedging techniques." },
+            { id: "5.4", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.4: Revenue Recognition", desc: "IFRS vs. US GAAP standards." },
+            { id: "5.5", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.5: Forensic Accounting", desc: "Data investigation and auditing internal controls." },
+            
+            { id: "final_exam", module: 6, track: "acct", modName: "Final Exam", name: "Final Examination", desc: "Comprehensive exam covering all topics." }
+        ];
 
         function makeSvgDataUrl(svgString) {
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
@@ -2066,13 +2130,21 @@
         }
 
         function toggleLessonCompletion(lessonId) {
+            const today = new Date().toDateString();
+            let dailyRecord = JSON.parse(localStorage.getItem('mono_daily_record')) || { date: today, count: 0 };
+            if (dailyRecord.date !== today) {
+                dailyRecord = { date: today, count: 0 };
+            }
+
             if (!completedLessons.includes(lessonId)) { 
                 completedLessons.push(lessonId);
+                dailyRecord.count = Math.min(5, dailyRecord.count + 1);
             } else { 
                 completedLessons = completedLessons.filter(id => id !== lessonId); 
             }
             
             localStorage.setItem('mono_completed_lessons', JSON.stringify(completedLessons));
+            localStorage.setItem('mono_daily_record', JSON.stringify(dailyRecord));
 
             updateSidebarVisuals();
             updateGamificationStats();
