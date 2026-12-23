@@ -21,22 +21,22 @@
             --border-color: #cbd5e1;
             --border-subtle: #e2e8f0;
             --border-sidebar: #bae6fd;
-            
+
             --text-main: #0f172a;
             --text-muted: #475569;
             --text-brand: #0284c7;
-            
+
             --primary: #0284c7;
             --primary-hover: #0369a1;
             --primary-light: rgba(125, 211, 252, 0.25);
-            
+
             --status-success-bg: #dcfce7;
             --status-success-text: #14532d;
             --status-pending-bg: #e2e8f0;
             --status-pending-text: #334155;
             --status-bookmark-bg: #fef3c7;
             --status-bookmark-text: #92400e;
-            
+
             --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
             --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
             --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
@@ -51,15 +51,15 @@
             --border-color: #334155;
             --border-subtle: #1e293b;
             --border-sidebar: #1e293b;
-            
+
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --text-brand: #38bdf8;
-            
+
             --primary: #38bdf8;
             --primary-hover: #0284c7;
             --primary-light: rgba(56, 189, 248, 0.15);
-            
+
             --status-success-bg: #064e3b;
             --status-success-text: #f0fdf4;
             --status-pending-bg: #334155;
@@ -83,7 +83,7 @@
         }
 
         .dashboard-container { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
-        
+
         /* Sidebar Styling */
         .sidebar { 
             width: 300px; background: var(--bg-sidebar); color: var(--text-main); 
@@ -144,7 +144,7 @@
             flex: 1; padding: 32px; overflow-y: auto; background: var(--bg-main); 
             height: 100vh; box-sizing: border-box; transition: background 0.3s ease;
         }
-        
+
         .workbook-viewport { 
             background: var(--bg-card); padding: 40px; border-radius: 20px; 
             box-shadow: var(--shadow-md); max-width: 1000px; margin: 0 auto; 
@@ -153,7 +153,7 @@
             color: var(--text-main); line-height: 1.6;
             box-sizing: border-box;
         }
-        
+
         .workbook-viewport h1, .workbook-viewport h2, .workbook-viewport h3 {
             font-family: inherit; color: var(--text-main); letter-spacing: -0.01em;
         }
@@ -172,7 +172,7 @@
 
         .nav-btn:hover, .nav-btn.active { background: var(--primary-light); color: var(--text-brand); }
         .nav-btn:hover span, .nav-btn.active span { color: var(--text-brand); font-weight: 600; }
-        
+
         .status-icon {
             display: inline-flex; align-items: center; justify-content: center;
             width: 18px; height: 18px; border-radius: 50%; font-size: 11px;
@@ -348,7 +348,7 @@
             background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);
             border-radius: 14px; padding: 14px; text-align: left;
         }
-        .fin-range {
+                .fin-range {
             width: 100%; accent-color: var(--primary); cursor: pointer; margin-top: 6px;
         }
 
@@ -388,7 +388,7 @@
         .journal-note-quote { font-size: 13px; font-style: italic; color: var(--text-muted); border-left: 3px solid var(--primary); padding-left: 12px; margin-bottom: 12px; }
         .journal-note-text { font-size: 14px; color: var(--text-main); font-weight: 500; }
         .delete-journal-btn { position: absolute; top: 16px; right: 16px; background: #fee2e2; color: #ef4444; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        
+
         .lesson-footer-bar { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
 
         .mod-progress-container { width: 100%; background: var(--border-subtle); height: 6px; border-radius: 99px; overflow: hidden; margin-top: 8px; margin-bottom: 16px; }
@@ -399,6 +399,148 @@
         }
         .empty-search-state h3 { margin: 10px 0 6px 0; font-size: 18px; }
         .empty-search-state p { color: var(--text-muted); font-size: 13px; margin: 0; }
+
+
+        /* About / Landing Page - follows the existing Mono Academy visual system */
+        .about-viewport { position: relative; overflow: hidden; }
+        .about-page-content, .dashboard-page-content { position: relative; z-index: 1; }
+        .about-hero {
+            position: relative; overflow: hidden; isolation: isolate;
+            display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.75fr);
+            align-items: center; gap: 30px; padding: 38px;
+            border: 1px solid var(--border-sidebar); border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary-light), var(--bg-card-subtle) 72%);
+            margin-bottom: 30px; box-sizing: border-box;
+        }
+        .about-hero-copy, .about-hero-side { position: relative; z-index: 2; }
+        .about-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px;
+            color: var(--text-brand); font-size: 16px; font-weight: 800;
+            letter-spacing: 0.045em; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .about-hero h1 {
+            max-width: 680px; margin: 0 0 12px; color: var(--text-main);
+            font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12;
+            letter-spacing: -0.045em; font-weight: 800;
+        }
+        .about-hero h1 span { color: var(--text-brand); }
+        .about-tagline {
+            color: var(--text-brand) !important; font-size: 17px !important;
+            font-weight: 800; margin: 0 0 12px !important;
+        }
+        .about-hero-description {
+            max-width: 650px; color: var(--text-muted) !important;
+            font-size: 14px !important; line-height: 1.75 !important; margin: 0 0 22px !important;
+        }
+        .about-primary-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: 0; border-radius: 10px; padding: 12px 18px;
+            background: var(--primary); color: #fff; font: 700 13px 'Inter', sans-serif;
+            cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.2s, background 0.2s;
+        }
+        .about-primary-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .about-hero-side {
+            display: grid; gap: 12px; max-width: 330px; width: 100%; justify-self: end;
+        }
+        .about-highlight-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 14px; padding: 16px; box-shadow: var(--shadow-sm);
+        }
+        .about-highlight-card strong { display: block; color: var(--text-main); font-size: 14px; margin-bottom: 4px; }
+        .about-highlight-card span { display: block; color: var(--text-muted); font-size: 12px; line-height: 1.55; }
+        .about-highlight-icon {
+            display: inline-flex !important; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 9px; margin-bottom: 10px;
+            background: var(--primary-light); color: var(--text-brand); font-size: 16px !important;
+        }
+        .about-section { margin: 30px 0; }
+        .about-section-heading { margin: 0 0 8px !important; color: var(--text-main); font-size: 21px !important; font-weight: 800; letter-spacing: -0.025em; }
+        .about-section-lead { max-width: 800px; margin: 0 0 18px !important; color: var(--text-muted) !important; font-size: 14px !important; line-height: 1.75 !important; }
+        .about-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .about-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .about-feature-card, .about-track-card {
+            background: var(--bg-card-subtle); border: 1px solid var(--border-subtle);
+            border-radius: 14px; padding: 18px; box-sizing: border-box;
+        }
+        .about-tool-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; margin-bottom: 10px; border-radius: 10px;
+            background: var(--primary-light); font-size: 17px;
+        }
+        .about-privacy-card {
+            margin-top: 28px; padding: 22px; border: 1px solid var(--border-color);
+            border-radius: 16px; background: var(--bg-card-subtle); box-sizing: border-box;
+        }
+        .about-privacy-card h2 { margin: 0 0 10px; color: var(--text-main); font-size: 19px; font-weight: 800; }
+        .about-privacy-card p { margin: 0 0 10px; color: var(--text-muted); font-size: 12.5px; line-height: 1.7; }
+        .about-privacy-card p:last-child { margin-bottom: 0; }
+        .about-privacy-card strong { color: var(--text-main); }
+        .about-privacy-card a, .ambassador-privacy-note a { color: var(--text-brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+        .ambassador-privacy-note {
+            margin: 4px 0 18px; padding: 12px 14px; border: 1px solid var(--border-sidebar);
+            border-radius: 10px; background: var(--primary-light); color: var(--text-muted);
+            font-size: 11.5px; line-height: 1.6; text-align: left;
+        }
+        .ambassador-privacy-note strong { color: var(--text-main); }
+        .ambassador-privacy-note p { margin: 0; }
+        .about-feature-card h3, .about-track-card h3 { margin: 0 0 7px; color: var(--text-main); font-size: 14px; font-weight: 800; }
+        .about-feature-card p, .about-track-card p { margin: 0; color: var(--text-muted); font-size: 12.5px; line-height: 1.65; }
+        .about-track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .about-track-card { background: var(--bg-card); padding: 20px; }
+        .about-track-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .about-track-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 38px; height: 38px; border-radius: 11px;
+            background: var(--primary-light); font-size: 19px; flex-shrink: 0;
+        }
+        .about-topic-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+        .about-topic {
+            display: inline-block; padding: 5px 9px; border: 1px solid var(--border-subtle);
+            border-radius: 99px; background: var(--bg-card-subtle);
+            color: var(--text-muted); font-size: 10.5px; font-weight: 600;
+        }
+        .about-contact-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            padding: 22px; border: 1px solid var(--border-sidebar); border-radius: 16px;
+            background: var(--primary-light); margin-top: 30px;
+        }
+        .about-contact-card h2 { margin: 0 0 6px; color: var(--text-main); font-size: 18px; }
+        .about-contact-card p { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+        .about-contact-link {
+            color: var(--text-brand); font-weight: 800; font-size: 13px;
+            text-decoration: none; overflow-wrap: anywhere;
+        }
+        .about-contact-link:hover { text-decoration: underline; }
+        .about-footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 11px; text-align: center; }
+        .about-snowfall { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+        .about-snowflake {
+            position: absolute; top: -28px; left: var(--snow-left); color: var(--text-brand);
+            font-size: var(--snow-size); opacity: var(--snow-opacity);
+            animation: monoAcademySnowfall var(--snow-duration) linear var(--snow-delay) infinite;
+            user-select: none;
+        }
+        @keyframes monoAcademySnowfall {
+            from { transform: translate3d(0, -25px, 0) rotate(0deg); }
+            to { transform: translate3d(var(--snow-drift), calc(100vh + 70px), 0) rotate(360deg); }
+        }
+        @media (max-width: 760px) {
+            .about-hero { grid-template-columns: 1fr; padding: 28px 24px; }
+            .about-hero-side { max-width: none; justify-self: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .about-feature-grid { grid-template-columns: 1fr; }
+            .about-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .about-track-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .about-hero { padding: 24px 18px; }
+            .about-hero-side { grid-template-columns: 1fr; }
+            .about-tools-grid { grid-template-columns: 1fr; }
+            .about-contact-card { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .about-snowfall { display: none; }
+            .about-primary-btn { transition: none; }
+        }
+
     </style>
     <link rel="manifest" href="manifest.json" />
 </head>
@@ -407,7 +549,7 @@
     <div id="welcome-modal" class="modal-overlay" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
         <div class="modal-card" style="text-align: center;">
             <h2 id="modal-title" class="welcome-title">Welcome to Mono Academy! 👋</h2>
-            <p id="modal-desc" class="welcome-desc">Track your progress across interactive modules, set focus timers, and build your financial mastery.</p>
+            <p id="modal-desc" class="welcome-desc">Explore practical lessons, interactive activities, and games that make personal finance and accounting easier to understand.</p>
             <button class="welcome-btn" onclick="closeWelcomeModal()" aria-label="Get started with Mono Academy">Get Started</button>
         </div>
     </div>
@@ -417,7 +559,7 @@
             <button class="modal-close-icon" onclick="closeTimerModal()" aria-label="Close Timer">✕</button>
             <h2 id="timer-modal-title" style="margin: 0 0 6px 0; font-size: 20px; font-weight: 800; text-align: center;">⏱️ Study Focus Timer</h2>
             <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0;">Set a timer to keep yourself accountable during learning sessions.</p>
-            
+
             <div class="timer-display" id="timer-countdown-display">25:00</div>
 
             <div class="timer-presets">
@@ -568,7 +710,7 @@
             <button class="modal-close-icon" onclick="closeGamesModal()" aria-label="Close Games Modal">✕</button>
             <h2 id="games-modal-title" style="margin: 0 0 6px 0; font-size: 20px; font-weight: 800; text-align: center;">🎮 Interactive Finance Games</h2>
             <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 20px;">Test your real-world money skills through interactive scenarios and simulations (+10 XP per completed game).</p>
-            
+
             <div class="games-grid">
                 <a href="games/day-in-the-life-16.html" onclick="recordGameCompletion('day-in-the-life-16')" class="game-box active-game">
                     <div style="font-size: 32px; margin-bottom: 8px;">🎒</div>
@@ -615,7 +757,7 @@
             <button class="modal-close-icon" onclick="closeAmbassadorModal()" aria-label="Close Ambassador Modal">✕</button>
             <h2 id="ambassador-modal-title" style="margin: 0 0 6px 0; font-size: 20px; font-weight: 800; text-align: center;">🌟 Mono Academy Ambassador</h2>
             <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 20px;">Sign up below (ages 14–22) to receive our Ambassador Program Guide (PDF) and next steps via email.</p>
-            
+
             <!-- Replace the action URL below with your active Make.com webhook URL if the current one has expired -->
             <form id="ambassador-form" action="https://hook.us2.make.com/9f85wgxmjg2heuv3saytrqy7ddaq3okw" method="POST" onsubmit="handleAmbassadorSubmit(event)">
                 <div class="form-group">
@@ -655,6 +797,10 @@
                     <input type="text" id="amb-country" name="country" class="form-input" placeholder="United States" required>
                 </div>
 
+                <div class="ambassador-privacy-note">
+                                    <p><strong>Privacy note:</strong> This form is optional. When you submit it, the details you enter (including your name, email, age, and location) are sent over an HTTPS connection to Make.com to process your Ambassador Program submission and send program information. Mono Academy does not sell your application information or display it publicly. Make.com and any connected services may process submitted details under their own privacy terms. Please do not enter passwords, financial account details, or other sensitive information. If you are under 18, consider reviewing the form with a parent or guardian. <a href="#about-privacy" onclick="openPrivacyFromAmbassador(event)">Read our Privacy &amp; Data Use details</a>.</p>
+                </div>
+
                 <button type="submit" id="amb-submit-btn" class="welcome-btn">Submit & Receive Info PDF</button>
             </form>
 
@@ -679,12 +825,19 @@
     <div class="dashboard-container">
         <aside class="sidebar" aria-label="Course Navigation">
             <div class="sidebar-header">
-                <div class="sidebar-brand-wrapper" onclick="loadDashboard()" role="button" tabindex="0" aria-label="Mono Academy Home">
+                <div class="sidebar-brand-wrapper" onclick="loadAboutPage()" role="button" tabindex="0" aria-label="Mono Academy About">
                     <div class="sidebar-logo-icon">M</div>
                     <h2 class="sidebar-brand">Mono <span>Academy</span></h2>
                 </div>
             </div>
-            
+
+            <button class="nav-btn active" id="about-nav-btn" onclick="loadAboutPage()" style="margin-bottom: 3px; font-weight: 700;">
+                <span>ℹ️ About</span>
+            </button>
+            <button class="nav-btn" id="dashboard-nav-btn" onclick="loadDashboard()" style="margin-bottom: 12px; font-weight: 700;">
+                <span>🏠 Dashboard</span>
+            </button>
+
             <div class="search-box">
                 <button class="search-icon" onclick="handleSearchAndFilter(); document.getElementById('lesson-search').focus();" aria-label="Search button">🔍</button>
                 <input type="text" id="lesson-search" class="search-input" placeholder="Search topics or modules..." oninput="handleSearchAndFilter()" aria-label="Search lessons and topics">
@@ -697,10 +850,6 @@
                 <option value="pending">○ Pending</option>
                 <option value="bookmarked">⭐ Bookmarked</option>
             </select>
-
-            <button class="nav-btn active" id="dashboard-nav-btn" onclick="loadDashboard()" style="margin-bottom: 10px; font-weight: 700;">
-                <span>🏠 Dashboard</span>
-            </button>
 
             <nav class="sidebar-menu" id="sidebar-accordion-group">
 
@@ -819,8 +968,7 @@
                         <span class="status-icon pending" id="status-nav-pf6.3" title="Pending">○</span>
                     </button>
                 </div>
-
-                <span class="sidebar-track-label">Accounting</span>
+                                <span class="sidebar-track-label">Accounting</span>
 
                 <button class="accordion-header" id="btn-mod-1" aria-expanded="false" aria-controls="module1-content" onclick="toggleAccordion('module1-content', this)">
                     <span>Accounting Basics</span>
@@ -1032,13 +1180,14 @@
     </div>
 
     <script>
-        let completedLessons = JSON.parse(localStorage.getItem('mono_completed_lessons')) || [];
+                let completedLessons = JSON.parse(localStorage.getItem('mono_completed_lessons')) || [];
         let completedGames = JSON.parse(localStorage.getItem('mono_completed_games')) || [];
         let bookmarkedLessons = JSON.parse(localStorage.getItem('mono_bookmarked_lessons')) || [];
         let studyNotes = JSON.parse(localStorage.getItem('mono_study_notes')) || [];
         let lastActiveLesson = localStorage.getItem('mono_last_active') || 'pf1.1';
         let selectedQuoteText = ""; 
         let currentLessonId = null;
+        let currentPage = 'about';
 
         let timerSeconds = 25 * 60;
         let timerInterval = null;
@@ -1075,7 +1224,7 @@
             { id: "1.4", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.4: Journal and Ledger", desc: "Record and post financial transactions." },
             { id: "1.5", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.5: The Trial Balance", desc: "Verify ledger accuracy before statements." },
             { id: "1.6", module: 1, track: "acct", modName: "Accounting Basics", name: "Lesson 1.6: Review and Quiz", desc: "Test your understanding of Module 1." },
-            
+
             { id: "2.1", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.1: Intro to Financial Statements", desc: "Overview of core financial statements." },
             { id: "2.2", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.2: The Income Statement", desc: "Revenues, expenses, and net income." },
             { id: "2.3", module: 2, track: "acct", modName: "Financial Statements", name: "Lesson 2.3: The Balance Sheet", desc: "Organize assets, liabilities, and equity." },
@@ -1101,7 +1250,7 @@
             { id: "5.3", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.3: Advanced Instruments", desc: "Financial derivatives and hedging techniques." },
             { id: "5.4", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.4: Revenue Recognition", desc: "IFRS vs. US GAAP standards." },
             { id: "5.5", module: 5, track: "acct", modName: "Advanced Topics", name: "Lesson 5.5: Forensic Accounting", desc: "Data investigation and auditing internal controls." },
-            
+
             { id: "final_exam", module: 6, track: "acct", modName: "Final Exam", name: "Final Examination", desc: "Comprehensive exam covering all topics." }
         ];
 
@@ -1383,8 +1532,7 @@
             updateNewCutPreview();
             renderFinancesGoal();
         }
-
-        function removeExpenseCut(id) {
+                function removeExpenseCut(id) {
             financesState.cuts = financesState.cuts.filter(c => c.id !== id);
             saveFinancesState();
             renderFinancesGoal();
@@ -1640,7 +1788,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
             checkWelcomeModal();
-            loadDashboard();
+            loadAboutPage();
             updateSidebarVisuals();
             updateNotesBadge();
             initHighlightListener();
@@ -1744,7 +1892,7 @@
             body: new FormData(form),
             signal: controller.signal
         });
-        
+
         clearTimeout(timeoutId);
         form.reset();
         form.style.display = 'none';
@@ -1785,7 +1933,7 @@
             isTimerRunning = true;
             document.getElementById('timer-toggle-btn').textContent = "Pause Session";
             document.getElementById('timer-toggle-btn').style.background = "#e11d48";
-            
+
             timerInterval = setInterval(() => {
                 if (timerSeconds > 0) {
                     timerSeconds--;
@@ -1859,7 +2007,7 @@
                 });
             }
 
-            if (currentLessonId === null) { renderDashboardContent(query, filter); }
+            if (currentPage === 'dashboard') { renderDashboardContent(query, filter); }
         }
 
         function checkStatusFilter(lesson, filter) {
@@ -1898,11 +2046,13 @@
             if (event) event.stopPropagation();
             if (bookmarkedLessons.includes(lessonId)) {
                 bookmarkedLessons = bookmarkedLessons.filter(id => id !== lessonId);
+
+                                bookmarkedLessons = bookmarkedLessons.filter(id => id !== lessonId);
             } else {
                 bookmarkedLessons.push(lessonId);
             }
             localStorage.setItem('mono_bookmarked_lessons', JSON.stringify(bookmarkedLessons));
-            
+
             if (currentLessonId === null) { handleSearchAndFilter(); }
             else { updateBookmarkButtonUI(lessonId); }
         }
@@ -1916,8 +2066,228 @@
             }
         }
 
-        function loadDashboard() {
+        function loadAboutPage() {
+            currentPage = 'about';
             currentLessonId = null;
+
+            if (window.umami) {
+                window.umami.track((props) => ({ ...props, url: '/about', title: 'About Mono Academy' }));
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('about-nav-btn').classList.add('active');
+            document.getElementById('main-scroll-viewport').scrollTop = 0;
+            renderAboutContent();
+        }
+
+        function createSnowfallMarkup() {
+            const month = new Date().getMonth();
+            const isWinterSeason = [11, 0, 1].includes(month);
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!isWinterSeason || prefersReducedMotion) return '';
+
+            const snowflakeSettings = [
+                ['3%', '-2s', '13s', '13px', '28px', '0.48'],
+                ['9%', '-8s', '17s', '10px', '-18px', '0.34'],
+                ['16%', '-5s', '15s', '16px', '22px', '0.42'],
+                ['24%', '-11s', '19s', '11px', '-24px', '0.38'],
+                ['33%', '-3s', '14s', '14px', '30px', '0.44'],
+                ['42%', '-9s', '18s', '10px', '-15px', '0.32'],
+                ['51%', '-6s', '16s', '15px', '24px', '0.45'],
+                ['60%', '-13s', '20s', '11px', '-20px', '0.36'],
+                ['69%', '-4s', '15s', '13px', '18px', '0.4'],
+                ['78%', '-10s', '18s', '10px', '-22px', '0.34'],
+                ['87%', '-7s', '16s', '16px', '26px', '0.46'],
+                ['95%', '-12s', '19s', '12px', '-16px', '0.37']
+            ];
+
+            return `<div class="about-snowfall" aria-hidden="true">${snowflakeSettings.map(([left, delay, duration, size, drift, opacity]) => `
+                <span class="about-snowflake" style="--snow-left:${left}; --snow-delay:${delay}; --snow-duration:${duration}; --snow-size:${size}; --snow-drift:${drift}; --snow-opacity:${opacity};">❄</span>
+            `).join('')}</div>`;
+        }
+
+        function openPrivacyFromAmbassador(event) {
+            if (event) event.preventDefault();
+            closeAmbassadorModal();
+            loadAboutPage();
+            window.setTimeout(() => {
+                const privacySection = document.getElementById('about-privacy');
+                const scrollViewport = document.getElementById('main-scroll-viewport');
+                if (privacySection && scrollViewport) {
+                    const targetTop = privacySection.getBoundingClientRect().top
+                        - scrollViewport.getBoundingClientRect().top
+                        + scrollViewport.scrollTop - 24;
+                    scrollViewport.scrollTo({ top: targetTop, behavior: 'smooth' });
+                }
+            }, 60);
+        }
+
+        function renderAboutContent() {
+            const container = document.getElementById('workbook-content-area');
+            const snowfallHtml = createSnowfallMarkup();
+
+            container.classList.add('about-viewport');
+            container.innerHTML = `
+                ${snowfallHtml}
+                <div class="about-page-content">
+                    <section class="about-hero" aria-labelledby="about-page-title">
+                        <div class="about-hero-copy">
+                            <div class="about-eyebrow">✦ Welcome to Mono Academy</div>
+                            <h1 id="about-page-title">Money skills for real life. <span>Confidence for what's next.</span></h1>
+                            <p class="about-tagline">Built by a student, for students.</p>
+                            <p class="about-hero-description">Financial education shouldn't feel intimidating or out of reach. Mono Academy makes learning about money and accounting more approachable through practical lessons, interactive activities, and real-world examples.</p>
+                            <button class="about-primary-btn" onclick="loadDashboard()">Explore the Academy <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div class="about-hero-side" aria-label="What you can do at Mono Academy">
+                            <div class="about-highlight-card">
+                                <span class="about-highlight-icon" aria-hidden="true">📚</span>
+                                <strong>Learn at your own pace</strong>
+                                <span>Explore bite-sized lessons and build understanding one topic at a time.</span>
+                            </div>
+                            <div class="about-highlight-card">
+                                <span class="about-highlight-icon" aria-hidden="true">🎯</span>
+                                <strong>Put knowledge into practice</strong>
+                                <span>Try interactive activities, quizzes, scenarios, and games.</span>
+                            </div>
+                            <div class="about-highlight-card">
+                                <span class="about-highlight-icon" aria-hidden="true">📈</span>
+                                <strong>See your progress</strong>
+                                <span>Track completed lessons and keep moving toward your learning goals.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="about-section" aria-labelledby="about-why-title">
+                        <h2 class="about-section-heading" id="about-why-title">Why Mono Academy?</h2>
+                        <p class="about-section-lead">Students make financial decisions throughout their lives, yet practical money skills can be difficult to learn. Mono Academy was created to make financial and accounting concepts easier to understand, easier to practice, and more accessible to learners. Whether you're learning to read a paystub, plan a budget, understand credit, or make sense of financial statements, you can start here and learn at your own pace.</p>
+                        <div class="about-feature-grid">
+                            <article class="about-feature-card">
+                                <h3>Understand the essentials</h3>
+                                <p>Build a foundation in everyday personal finance and the accounting concepts behind how organizations track money.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <h3>Learn by doing</h3>
+                                <p>Go beyond reading with interactive examples, quizzes, simulations, and practical learning activities.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <h3>Keep growing</h3>
+                                <p>Move through lessons at your own pace, revisit topics, and use progress tools to support your learning.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="about-section" aria-labelledby="about-tracks-title">
+                        <h2 class="about-section-heading" id="about-tracks-title">Explore what you can learn</h2>
+                        <p class="about-section-lead">Choose a learning track, explore the topics, and build skills that can stay useful well beyond the classroom.</p>
+                        <div class="about-track-grid">
+                            <article class="about-track-card">
+                                <div class="about-track-card-header">
+                                    <span class="about-track-icon" aria-hidden="true">💰</span>
+                                    <div><h3>Personal Finance</h3><p>Make more informed decisions about everyday money.</p></div>
+                                </div>
+                                <div class="about-topic-list">
+                                    <span class="about-topic">Income &amp; Taxes</span>
+                                    <span class="about-topic">Budget &amp; Banking</span>
+                                    <span class="about-topic">Debt &amp; Credit</span>
+                                    <span class="about-topic">Savings &amp; Goals</span>
+                                    <span class="about-topic">Investing &amp; Wealth</span>
+                                    <span class="about-topic">Protection &amp; Life</span>
+                                </div>
+                            </article>
+                            <article class="about-track-card">
+                                <div class="about-track-card-header">
+                                    <span class="about-track-icon" aria-hidden="true">📊</span>
+                                    <div><h3>Accounting</h3><p>Understand how financial information is recorded and interpreted.</p></div>
+                                </div>
+                                <div class="about-topic-list">
+                                    <span class="about-topic">Accounting Basics</span>
+                                    <span class="about-topic">Financial Statements</span>
+                                    <span class="about-topic">Ratios &amp; Financial Health</span>
+                                    <span class="about-topic">Assets &amp; Liabilities</span>
+                                    <span class="about-topic">Advanced Topics</span>
+                                    <span class="about-topic">Final Exam</span>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="about-section" aria-labelledby="about-tools-title">
+                        <h2 class="about-section-heading" id="about-tools-title">Explore your learning toolkit</h2>
+                        <p class="about-section-lead">Mono Academy is more than a collection of lessons. Use these built-in tools to practice, stay organized, and make your learning experience your own.</p>
+                        <div class="about-tools-grid">
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">⏱️</span>
+                                <h3>Study Focus Timer</h3>
+                                <p>Set a 15-, 25-, or 45-minute focus session, or choose a custom timer to structure your study time.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">💰</span>
+                                <h3>My Finances</h3>
+                                <p>Explore savings goals, everyday spending choices, and an educational daily-investing growth simulator.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">🎮</span>
+                                <h3>Interactive Finance Games</h3>
+                                <p>Practice money decisions through scenarios such as Day in the Life of a 16-Year-Old and A Week in Leo's Wallet.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">📝</span>
+                                <h3>My Study Notes</h3>
+                                <p>Save highlighted lesson excerpts and add your own observations so you can revisit important ideas.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">⚡</span>
+                                <h3>Progress &amp; XP</h3>
+                                <p>Track completed lessons, monitor module progress, and earn experience points as you complete learning activities.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">🔎</span>
+                                <h3>Search &amp; Filters</h3>
+                                <p>Find lessons by topic and filter your learning list by completed, pending, in-progress, or bookmarked status.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">⭐</span>
+                                <h3>Lesson Bookmarks</h3>
+                                <p>Bookmark lessons you want to return to and find them again using the bookmarked filter.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">🌙</span>
+                                <h3>Light &amp; Dark Mode</h3>
+                                <p>Switch between light and dark themes to choose the viewing style that feels comfortable for you.</p>
+                            </article>
+                            <article class="about-feature-card">
+                                <span class="about-tool-icon" aria-hidden="true">🌟</span>
+                                <h3>Ambassador Program</h3>
+                                <p>Learn about opportunities to support Mono Academy and share financial education with others. The form is for ages 14–22.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="about-contact-card" aria-labelledby="about-contact-title">
+                        <div>
+                            <h2 id="about-contact-title">Have a question or an idea?</h2>
+                            <p>Feedback helps Mono Academy keep improving. Get in touch with questions, suggestions, or ideas for the platform.</p>
+                        </div>
+                        <a class="about-contact-link" href="mailto:monoacademy.contact@gmail.com">monoacademy.contact@gmail.com ↗</a>
+                    </section>
+
+                    <section class="about-privacy-card" id="about-privacy" aria-labelledby="about-privacy-title">
+                        <h2 id="about-privacy-title">Privacy &amp; Data Use</h2>
+                        <p><strong>Browsing the lessons:</strong> You can explore the learning content without submitting your name, email address, or location. Mono Academy does use Umami Cloud analytics to understand general website activity, and the site loads fonts through Google Fonts. These external services may process technical information about requests or site usage under their own privacy terms.</p>
+                        <p><strong>Saved on your device:</strong> Learning progress, bookmarks, completed-game records, study notes, theme preferences, and My Finances entries are saved in your browser's local storage so the tools can remember your activity. They are stored in the browser on the device you use; clearing that browser's site data may remove them. Anyone with access to your device or browser profile may also be able to view locally saved information.</p>
+                        <p><strong>Ambassador Program form:</strong> If you choose to submit the optional form, it asks for your name, email address, age, city, state or province, and country. The details are sent over HTTPS to Make.com for form processing so your submission can be handled and Ambassador Program information can be sent to you. Mono Academy does not sell application information or display submissions publicly. Make.com and any connected services may process submitted details under their own privacy terms and service settings.</p>
+                        <p><strong>Your choices:</strong> Do not submit passwords, financial account details, government identification numbers, or other sensitive information. If you are under 18, consider reviewing the form with a parent or guardian before submitting. For questions about the Ambassador Program information you submitted, contact <a href="mailto:monoacademy.contact@gmail.com">monoacademy.contact@gmail.com</a>.</p>
+                    </section>
+
+                    <div class="about-footer">Mono Academy · Built by a student, for students.</div>
+                </div>
+            `;
+        }
+
+        function loadDashboard() {
+            currentPage = 'dashboard';
+            currentLessonId = null;
+            document.getElementById('workbook-content-area').classList.remove('about-viewport');
             if (window.umami) { window.umami.track((props) => ({ ...props, url: '/dashboard', title: 'Dashboard' })); }
 
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -1948,7 +2318,7 @@
                     totalMatchingLessons++;
                     const targetMap = lesson.track === 'pf' ? pfModulesMap : acctModulesMap;
                     if (!targetMap[lesson.module]) {
-                        targetMap[lesson.module] = { title: lesson.modName, lessons: [] };
+                                                targetMap[lesson.module] = { title: lesson.modName, lessons: [] };
                     }
                     targetMap[lesson.module].lessons.push(lesson);
                 }
@@ -1979,7 +2349,7 @@
                         const isBookmarked = bookmarkedLessons.includes(lesson.id);
                         const isCurrent = lesson.id === lastActiveLesson;
                         let statusTag = `<span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--status-pending-bg); color: var(--status-pending-text);">Pending</span>`;
-                        
+
                         if (isCompleted) {
                             statusTag = `<span style="font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--status-success-bg); color: var(--status-success-text);">✓</span>`;
                         } else if (isCurrent) {
@@ -2034,10 +2404,13 @@
                 `;
             }
 
+            const snowfallHtml = createSnowfallMarkup();
             container.innerHTML = `
+                ${snowfallHtml}
+                <div class="dashboard-page-content">
                 <h1 style="margin: 0 0 6px 0; font-size: 26px; font-weight: 800; color: var(--text-main);">Dashboard</h1>
                 <p style="color: var(--text-muted); margin-top: 0; margin-bottom: 24px;">Track your learning progress and resume your learning path.</p>
-                
+
                 <div style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 28px; border-radius: 20px; color: white; display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.3); flex-wrap: wrap; gap: 16px; box-sizing: border-box;">
                     <div style="flex: 1; min-width: 240px;">
                         <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9;">Ready to continue?</span>
@@ -2054,10 +2427,12 @@
                     </button>
                 </div>
                 ${modulesContentHtml}
+                </div>
             `;
         }
 
         function loadLessonContent(lessonId) {
+            currentPage = 'lesson';
             currentLessonId = lessonId;
             lastActiveLesson = lessonId;
             localStorage.setItem('mono_last_active', lessonId);
@@ -2070,7 +2445,8 @@
 
             document.getElementById("main-scroll-viewport").scrollTop = 0;
             const container = document.getElementById("workbook-content-area");
-            
+            container.classList.remove('about-viewport');
+
             let fileName;
             if (lessonId === "final_exam") {
                 fileName = `lessons/final_exam.html?t=${Date.now()}`;
@@ -2089,7 +2465,7 @@
                 .then(html => {
                     const isCompleted = completedLessons.includes(lessonId);
                     const isBookmarked = bookmarkedLessons.includes(lessonId);
-                    
+
                     const lessonHeaderBar = `
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
                             <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">${lessonId.startsWith('pf') ? 'Personal Finance Track' : 'Accounting Track'}</span>
@@ -2142,7 +2518,7 @@
             } else { 
                 completedLessons = completedLessons.filter(id => id !== lessonId); 
             }
-            
+
             localStorage.setItem('mono_completed_lessons', JSON.stringify(completedLessons));
             localStorage.setItem('mono_daily_record', JSON.stringify(dailyRecord));
 
@@ -2156,8 +2532,7 @@
                 loadLessonContent(lessonId);
             }
         }
-
-        function updateSidebarVisuals() {
+                function updateSidebarVisuals() {
             curriculum.forEach(lesson => {
                 const icon = document.getElementById(`status-nav-${lesson.id}`);
                 if (icon) {
@@ -2183,7 +2558,7 @@
                 const workbookArea = document.getElementById('workbook-content-area');
                 const selectedText = window.getSelection().toString().trim();
                 const popup = document.getElementById('floating-note-box');
-                
+
                 if (currentLessonId !== null && workbookArea && workbookArea.contains(e.target) && selectedText.length > 3 && !popup.contains(e.target)) {
                     selectedQuoteText = selectedText;
                     document.getElementById('popup-selected-text').textContent = `"${selectedText}"`;
@@ -2239,9 +2614,9 @@
         }
     </script>
     <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/pwabuilder-sw.js');
-  }
-</script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/pwabuilder-sw.js');
+        }
+    </script>
 </body>
 </html>
