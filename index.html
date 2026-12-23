@@ -507,10 +507,17 @@
         .about-contact-card h2 { margin: 0 0 6px; color: var(--text-main); font-size: 18px; }
         .about-contact-card p { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
         .about-contact-link {
-            color: var(--text-brand); font-weight: 800; font-size: 13px;
-            text-decoration: none; overflow-wrap: anywhere;
-        }
-        .about-contact-link:hover { text-decoration: underline; }
+    color: var(--text-brand);
+    font-weight: 800;
+    font-size: clamp(11px, 1.3vw, 13px);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.about-contact-link:hover {
+    text-decoration: underline;
+}
         .about-footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 11px; text-align: center; }
         .about-snowfall { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
         .about-snowflake {
